@@ -108,6 +108,8 @@ DICTIONNAIRE_RADAR = {
         "mois_bas": ("Bas de la fourchette à 80 %", "mois de décalage", "10e centile du groupe"),
         "mois_milieu": ("Décalage du milieu", "mois de décalage", "Médiane du groupe"),
         "mois_haut": ("Haut de la fourchette à 80 %", "mois de décalage", "90e centile du groupe"),
+        "issue": ("Ce que dit le rapport suivant", "retard ; pas de retard ; non confirmé ; pas encore connu", "Calcul"),
+        "ecart_reel_mois": ("Décalage constaté dans le rapport suivant", "mois ; vide si non confirmé", "Calcul"),
         "date_promise": ("Date de fin promise dans l'édition", "date", "Fichiers officiels"),
         "date_basse": ("Date de fin, bas de la fourchette", "date", "Calcul"),
         "date_haute": ("Date de fin, haut de la fourchette", "date", "Calcul"),

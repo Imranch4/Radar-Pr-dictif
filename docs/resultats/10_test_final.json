@@ -1,0 +1,551 @@
+{
+ "editions": [
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "previsions": 763,
+ "retards": 168,
+ "principal": {
+  "places": 40,
+  "radar": 12.0,
+  "note": 12.802197802197803,
+  "hasard": 8.94376469832612,
+  "suivis_radar": 31.0,
+  "suivis_note": 34.97710622710623
+ },
+ "ecart_radar_note_95": [
+  -4.870129870129869,
+  5.845399698340875
+ ],
+ "sans_definition_a_verifier": {
+  "places": 40,
+  "radar": 12.0,
+  "note": 11.747677443329618,
+  "hasard": 8.704867000526036,
+  "suivis_radar": 31.0,
+  "suivis_note": 34.66257896692679
+ },
+ "par_edition": {
+  "2022": {
+   "places": 10,
+   "radar": 3.0,
+   "note": 2.0833333333333335,
+   "hasard": 1.7821782178217822,
+   "suivis_radar": 8.0,
+   "suivis_note": 8.333333333333334
+  },
+  "2023": {
+   "places": 10,
+   "radar": 1.0,
+   "note": 1.25,
+   "hasard": 1.683168316831683,
+   "suivis_radar": 7.0,
+   "suivis_note": 8.75
+  },
+  "2024": {
+   "places": 10,
+   "radar": 2.0,
+   "note": 5.238095238095238,
+   "hasard": 2.6041666666666665,
+   "suivis_radar": 7.0,
+   "suivis_note": 9.047619047619047
+  },
+  "2025": {
+   "places": 10,
+   "radar": 6.0,
+   "note": 4.230769230769231,
+   "hasard": 2.874251497005988,
+   "suivis_radar": 9.0,
+   "suivis_note": 8.846153846153847
+  }
+ },
+ "classement": {
+  "radar": 0.6106756863331338,
+  "note": 0.5460146352859261
+ },
+ "fourchette": {
+  "dedans": 502,
+  "sur": 630
+ },
+ "erreur_moyenne_mois": {
+  "rien ne change": 14.603333333333333,
+  "radar": 14.592539682539682
+ },
+ "retards_rates": 156,
+ "listes": [
+  {
+   "edition": 2022,
+   "rang": 1,
+   "projet_id": "MOD_0101_1516-Q1",
+   "nom": "New Style of Information Technology (Base)",
+   "note": "rouge",
+   "risque": 0.5124110399646041,
+   "issue": "pas de retard",
+   "ecart": 0.0
+  },
+  {
+   "edition": 2022,
+   "rang": 2,
+   "projet_id": "HMRC_0020_1819-Q3",
+   "nom": "Securing our Technical Future",
+   "note": "rouge",
+   "risque": 0.48446675200793154,
+   "issue": "retard",
+   "ecart": 21.0
+  },
+  {
+   "edition": 2022,
+   "rang": 3,
+   "projet_id": "DH_0017_1112-Q1",
+   "nom": "PHE Science Hub",
+   "note": "rouge",
+   "risque": 0.42036910478887834,
+   "issue": "retard",
+   "ecart": 111.7
+  },
+  {
+   "edition": 2022,
+   "rang": 4,
+   "projet_id": "DFT_0050_2021-Q4",
+   "nom": "Rail Passenger Services",
+   "note": "rouge",
+   "risque": 0.36045509414728943,
+   "issue": "retard",
+   "ecart": 17.5
+  },
+  {
+   "edition": 2022,
+   "rang": 5,
+   "projet_id": "HO_0044_2021-Q4",
+   "nom": "HMPO Transformation",
+   "note": "rouge",
+   "risque": 0.36045509414728943,
+   "issue": "pas de retard",
+   "ecart": 0.0
+  },
+  {
+   "edition": 2022,
+   "rang": 6,
+   "projet_id": "MOD_0017_1112-Q1",
+   "nom": "Crowsnest Programme",
+   "note": "rouge",
+   "risque": 0.3483120949859013,
+   "issue": "pas de retard",
+   "ecart": 0.0
+  },
+  {
+   "edition": 2022,
+   "rang": 7,
+   "projet_id": "MOJ_0057_2122-Q1",
+   "nom": "Rapid Deployment Cells Project",
+   "note": "rouge",
+   "risque": 0.34715391799570317,
+   "issue": "non confirmé",
+   "ecart": null
+  },
+  {
+   "edition": 2022,
+   "rang": 8,
+   "projet_id": "CO_0028_2021-Q4",
+   "nom": "Vetting Transformation Programme",
+   "note": "rouge",
+   "risque": 0.33510241782274686,
+   "issue": "pas de retard",
+   "ecart": 0.0
+  },
+  {
+   "edition": 2022,
+   "rang": 9,
+   "projet_id": "HO_0031_1415-Q1",
+   "nom": "Digital Services at the Border (DSAB)",
+   "note": "ambre",
+   "risque": 0.29203167469363533,
+   "issue": "pas de retard",
+   "ecart": 5.0
+  },
+  {
+   "edition": 2022,
+   "rang": 10,
+   "projet_id": "MHCLG_0003_2021-Q2",
+   "nom": "Building Safety Programme - Non ACM Remediation",
+   "note": "rouge",
+   "risque": 0.2707760045724319,
+   "issue": "non confirmé",
+   "ecart": null
+  },
+  {
+   "edition": 2023,
+   "rang": 1,
+   "projet_id": "MOJ_0054_2021-Q4",
+   "nom": "Print Recompete",
+   "note": "rouge",
+   "risque": 0.48687893530752163,
+   "issue": "retard",
+   "ecart": 11.0
+  },
+  {
+   "edition": 2023,
+   "rang": 2,
+   "projet_id": "DFE_0010_1819-Q1",
+   "nom": "T Level Programme",
+   "note": "rouge",
+   "risque": 0.3515248509478782,
+   "issue": "pas de retard",
+   "ecart": 0.0
+  },
+  {
+   "edition": 2023,
+   "rang": 3,
+   "projet_id": "DEFRA_0013_2021-Q4",
+   "nom": "Nature for Climate Fund",
+   "note": "rouge",
+   "risque": 0.3368812178429208,
+   "issue": "pas de retard",
+   "ecart": 0.0
+  },
+  {
+   "edition": 2023,
+   "rang": 4,
+   "projet_id": "MHCLG_0004_2021-Q4",
+   "nom": "Housing Infrastructure Fund",
+   "note": "rouge",
+   "risque": 0.3368812178429208,
+   "issue": "pas de retard",
+   "ecart": 0.0
+  },
+  {
+   "edition": 2023,
+   "rang": 5,
+   "projet_id": "HO_0016_1213-Q1",
+   "nom": "Emergency Services Mobile Communications Programme (ESMCP)",
+   "note": "rouge",
+   "risque": 0.33563142280504943,
+   "issue": "pas de retard",
+   "ecart": 0.0
+  },
+  {
+   "edition": 2023,
+   "rang": 6,
+   "projet_id": "DHSC_0067_2021-Q3",
+   "nom": "Integrated Single Financial Environment",
+   "note": "ambre",
+   "risque": 0.31531869698369863,
+   "issue": "pas de retard",
+   "ecart": 0.0
+  },
+  {
+   "edition": 2023,
+   "rang": 7,
+   "projet_id": "MOJ_0044_1920-Q2",
+   "nom": "Prison Technology Transformation Programme (PTTP)",
+   "note": "ambre",
+   "risque": 0.31531869698369863,
+   "issue": "non confirmé",
+   "ecart": null
+  },
+  {
+   "edition": 2023,
+   "rang": 8,
+   "projet_id": "FCO_0010_1617-Q3",
+   "nom": "Echo 2 Programme",
+   "note": "ambre",
+   "risque": 0.3141110041959368,
+   "issue": "pas de retard",
+   "ecart": 5.7
+  },
+  {
+   "edition": 2023,
+   "rang": 9,
+   "projet_id": "FCO_0012_1718-Q4",
+   "nom": "Hera Programme",
+   "note": "ambre",
+   "risque": 0.3141110041959368,
+   "issue": "non confirmé",
+   "ecart": null
+  },
+  {
+   "edition": 2023,
+   "rang": 10,
+   "projet_id": "HMRC_0020_1819-Q3",
+   "nom": "Securing our Technical Future",
+   "note": "ambre",
+   "risque": 0.3141110041959368,
+   "issue": "non confirmé",
+   "ecart": null
+  },
+  {
+   "edition": 2024,
+   "rang": 1,
+   "projet_id": "DHSC_0067_2021-Q3",
+   "nom": "Integrated Single Financial Environment",
+   "note": "rouge",
+   "risque": 0.42015181717376504,
+   "issue": "pas de retard",
+   "ecart": 0.0
+  },
+  {
+   "edition": 2024,
+   "rang": 2,
+   "projet_id": "DEFRA_0013_2021-Q4",
+   "nom": "Nature for Climate Fund",
+   "note": "rouge",
+   "risque": 0.3738554894954333,
+   "issue": "pas de retard",
+   "ecart": 2.9
+  },
+  {
+   "edition": 2024,
+   "rang": 3,
+   "projet_id": "MOD_0078_1213-Q1",
+   "nom": "Core Production Capability",
+   "note": "rouge",
+   "risque": 0.335243475097014,
+   "issue": "retard",
+   "ecart": 188.0
+  },
+  {
+   "edition": 2024,
+   "rang": 4,
+   "projet_id": "MOD_0107_1617-Q1",
+   "nom": "PROTECTOR",
+   "note": "rouge",
+   "risque": 0.335243475097014,
+   "issue": "pas de retard",
+   "ecart": 0.0
+  },
+  {
+   "edition": 2024,
+   "rang": 5,
+   "projet_id": "MOD_0120_2021-Q2",
+   "nom": "E7 Wedgetail",
+   "note": "rouge",
+   "risque": 0.335243475097014,
+   "issue": "retard",
+   "ecart": 7.0
+  },
+  {
+   "edition": 2024,
+   "rang": 6,
+   "projet_id": "FCO_0010_1617-Q3",
+   "nom": "Echo 2 Programme",
+   "note": "ambre",
+   "risque": 0.3315742408975262,
+   "issue": "pas de retard",
+   "ecart": 1.4
+  },
+  {
+   "edition": 2024,
+   "rang": 7,
+   "projet_id": "HMRC_0033_2122-Q1",
+   "nom": "Technical Health Programme",
+   "note": "ambre",
+   "risque": 0.3315742408975262,
+   "issue": "non confirmé",
+   "ecart": null
+  },
+  {
+   "edition": 2024,
+   "rang": 8,
+   "projet_id": "MOJ_0054_2021-Q4",
+   "nom": "Print Recompete",
+   "note": "ambre",
+   "risque": 0.3315742408975262,
+   "issue": "non confirmé",
+   "ecart": null
+  },
+  {
+   "edition": 2024,
+   "rang": 9,
+   "projet_id": "MOJ_0062_2122-Q3",
+   "nom": "Evolve: End User Computer Service",
+   "note": "ambre",
+   "risque": 0.3315742408975262,
+   "issue": "pas de retard",
+   "ecart": 3.9
+  },
+  {
+   "edition": 2024,
+   "rang": 10,
+   "projet_id": "HO_0034_2122-Q3",
+   "nom": "New Plan for Immigration",
+   "note": "rouge",
+   "risque": 0.30159546088047184,
+   "issue": "non confirmé",
+   "ecart": null
+  },
+  {
+   "edition": 2025,
+   "rang": 1,
+   "projet_id": "HO_0331_2324-Q4",
+   "nom": "Police National Database (PND)",
+   "note": "rouge",
+   "risque": 0.5000647912561758,
+   "issue": "retard",
+   "ecart": 18.9
+  },
+  {
+   "edition": 2025,
+   "rang": 2,
+   "projet_id": "CO_0176_2223-Q3",
+   "nom": "Falcon Programme",
+   "note": "rouge",
+   "risque": 0.4668648595243035,
+   "issue": "retard",
+   "ecart": 9.0
+  },
+  {
+   "edition": 2025,
+   "rang": 3,
+   "projet_id": "DCMS_0013_1819-Q3",
+   "nom": "4th National Lottery Licence",
+   "note": "rouge",
+   "risque": 0.4668648595243035,
+   "issue": "pas de retard",
+   "ecart": 5.0
+  },
+  {
+   "edition": 2025,
+   "rang": 4,
+   "projet_id": "HO_0045_2122-Q1",
+   "nom": "FRAUD AND CYBER CRIME REPORTING AND ANALYSIS SERVICE",
+   "note": "rouge",
+   "risque": 0.4668648595243035,
+   "issue": "retard",
+   "ecart": 6.7
+  },
+  {
+   "edition": 2025,
+   "rang": 5,
+   "projet_id": "ONS_0003_2021-Q4",
+   "nom": "Integrated Data Programme (IDP)",
+   "note": "rouge",
+   "risque": 0.4668648595243035,
+   "issue": "non confirmé",
+   "ecart": null
+  },
+  {
+   "edition": 2025,
+   "rang": 6,
+   "projet_id": "DEFRA_0013_2021-Q4",
+   "nom": "NATURE FOR CLIMATE FUND",
+   "note": "rouge",
+   "risque": 0.4458004631447792,
+   "issue": "pas de retard",
+   "ecart": -2.9
+  },
+  {
+   "edition": 2025,
+   "rang": 7,
+   "projet_id": "MOD_0107_1617-Q1",
+   "nom": "PROTECTOR",
+   "note": "rouge",
+   "risque": 0.4248118792813013,
+   "issue": "retard",
+   "ecart": 48.0
+  },
+  {
+   "edition": 2025,
+   "rang": 8,
+   "projet_id": "MOD_0120_2021-Q2",
+   "nom": "E7 WEDGETAIL",
+   "note": "rouge",
+   "risque": 0.4012608126731843,
+   "issue": "retard",
+   "ecart": 30.0
+  },
+  {
+   "edition": 2025,
+   "rang": 9,
+   "projet_id": "MOD_0056_2122-Q3",
+   "nom": "LAND INTELLIGENCE, SURVEILLANCE, TARGET ACQUISITION AND RECONNAISSANCE (ISTAR)",
+   "note": "rouge",
+   "risque": 0.3674723778990993,
+   "issue": "retard",
+   "ecart": 64.1
+  },
+  {
+   "edition": 2025,
+   "rang": 10,
+   "projet_id": "CO_0027_2021-Q4",
+   "nom": "Future Service Programme",
+   "note": "ambre",
+   "risque": 0.3586239678271973,
+   "issue": "pas de retard",
+   "ecart": 3.0
+  }
+ ],
+ "plus_gros_rates": [
+  {
+   "edition": 2025,
+   "rang": 91,
+   "nom": "FUTURE CRUISE ANTI SHIP WEAPON (FCASW)",
+   "note": "ambre",
+   "ecart": 322.1
+  },
+  {
+   "edition": 2024,
+   "rang": 49,
+   "nom": "Spearcap 3",
+   "note": "rouge",
+   "ecart": 308.6
+  },
+  {
+   "edition": 2022,
+   "rang": 18,
+   "nom": "Lightning Programme",
+   "note": "rouge",
+   "ecart": 252.0
+  },
+  {
+   "edition": 2023,
+   "rang": 76,
+   "nom": "Spherical Tokamak for Energy Production",
+   "note": "ambre",
+   "ecart": 252.0
+  },
+  {
+   "edition": 2022,
+   "rang": 125,
+   "nom": "Spearcap 3",
+   "note": "ambre",
+   "ecart": 246.0
+  },
+  {
+   "edition": 2024,
+   "rang": 72,
+   "nom": "New Hospital Programme",
+   "note": "rouge",
+   "ecart": 183.2
+  },
+  {
+   "edition": 2024,
+   "rang": 141,
+   "nom": "Meteor",
+   "note": "ambre",
+   "ecart": 180.0
+  },
+  {
+   "edition": 2022,
+   "rang": 98,
+   "nom": "Geological Disposal Facility Programme (GDF)",
+   "note": "ambre",
+   "ecart": 111.0
+  },
+  {
+   "edition": 2022,
+   "rang": 192,
+   "nom": "Building Safety Programme ACM Remediation",
+   "note": "vert",
+   "ecart": 105.0
+  },
+  {
+   "edition": 2022,
+   "rang": 137,
+   "nom": "Collective Training Transformation Programme",
+   "note": "ambre",
+   "ecart": 99.0
+  }
+ ]
+}
