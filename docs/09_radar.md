@@ -59,3 +59,13 @@ La fourchette vient du groupe seul : elle ne tient pas compte de la note ni du p
 ## Reste à faire
 
 La comparaison avec et sans les signaux faibles (règle R21) attend que l'IA ait lu assez de commentaires. Le radar principal n'en dépend pas.
+
+## Essai d'amélioration : règles écrites avant de voir un résultat (26 décembre 2026)
+
+Le premier réglage était faible. **Un seul** autre essai est fait, avant le test final.
+
+- **Plus d'années de vérification :** 2015, 2016, 2017, 2018, 2019 et 2021. Les éditions 2023 à 2026 ne sont toujours pas chargées.
+- **Une autre façon de calculer :** une régression logistique, qui pèse tous les indices ensemble au lieu de les multiplier.
+- **Cinq familles d'indices**, testées une par une, puis toutes ensemble : temps (reste à faire, part écoulée, ancienneté), taille (budget, coût), ministère, trajectoire (note qui se dégrade, nombre de retards), mots (listes de mots fixées d'avance, cherchées dans les commentaires).
+- **Règle de choix :** la meilleure version remplace le radar actuel si elle classe mieux d'au moins 0,02 en moyenne, dans au moins 4 éditions sur 6, sans trouver moins de retards. Sinon, le radar actuel reste.
+- *À dire :* les listes de mots ont été écrites après la lecture de 80 commentaires (étape 8), sans connaître la suite de ces projets.
