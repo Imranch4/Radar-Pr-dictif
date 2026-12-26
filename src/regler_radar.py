@@ -5,10 +5,11 @@
 """
 import json
 import sys
+from pathlib import Path
 
-from connexion import RACINE, client, sql
 from radar import FACTEURS, ORDRE_NOTES, classement, prevoir, resultats, trouves
 
+RACINE = Path(__file__).resolve().parent.parent
 REGLAGE, DERNIERE = (2018, 2019, 2021), 2022
 FICHES = RACINE / "data" / "interim" / "fiches_reglage.json"
 COLONNES = ["projet_id", "edition", "categorie", "categorie_deduite", "tranche_restante", "note", "eligible_radar",
@@ -26,6 +27,8 @@ def en_fiche(ligne: list) -> dict:
 
 
 def copier(derniere: int, chemin) -> None:
+    from connexion import client, sql  # ici seulement : les tests GitHub n'ont pas besoin de Databricks
+
     lignes = sql(client(), f"SELECT {', '.join(COLONNES)} FROM workspace.gold.fait_promesse WHERE edition <= {derniere}")
     chemin.write_text(json.dumps([en_fiche(l) for l in lignes], ensure_ascii=False), encoding="utf-8")
     print(len(lignes), "fiches, jusqu'à l'édition", derniere)

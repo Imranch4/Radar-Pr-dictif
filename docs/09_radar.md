@@ -54,7 +54,7 @@ La fourchette vient du groupe seul : elle ne tient pas compte de la note ni du p
 
 ## Dans Databricks
 
-`gold.fait_prevision` contient les éditions 2018, 2019, 2021 et 2026 (548 prévisions). Les éditions 2022 à 2025 seront ajoutées par le test final. Relancer : `python src/executer.py --sans-depot --depuis 06_radar`. Les 397 prévisions de 2018, 2019 et 2021 sont identiques sur le PC et dans Databricks.
+`gold.fait_prevision` contient les éditions 2018, 2019, 2021 et 2022 à 2026. Celles de 2022 à 2025 ont été ajoutées par le test final (étape 10). Relancer : `python src/executer.py --sans-depot --depuis 06_radar`. Les 397 prévisions de 2018, 2019 et 2021 sont identiques sur le PC et dans Databricks.
 
 ## Reste à faire
 
