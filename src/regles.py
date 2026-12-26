@@ -46,6 +46,7 @@ CATEGORIES = [
 NOTES = {"red": "rouge", "amber/red": "ambre/rouge", "amber": "ambre",
          "amber/green": "ambre/vert", "green": "vert"}
 MASQUE = "[nom retiré]"
+MONTANT_MAX_M = 1_000_000  # 1 000 milliards de livres : au-delà, le montant n'est pas en millions
 
 
 def lire_csv(octets: bytes) -> tuple[list[list[str]], str]:
@@ -69,6 +70,12 @@ def nom_colonne(libelle: str):
     return next((champ for champ, motif in COLONNES if re.search(motif, l)), None)
 
 
+def bonne_edition(libelles, edition: int) -> bool:
+    """Faux si l'année budgétaire écrite dans le fichier (« 2014/2015 Budget ») n'est pas celle de l'édition."""
+    fins = {int(m[1]) + 1 for m in (re.match(r"(20\d\d)/\d{2,4}.*(budget|baseline)", propre(l).lower()) for l in libelles) if m}
+    return not fins or edition in fins
+
+
 def date_releve(edition: int) -> date:
     """R1 : septembre de l'année précédente jusqu'à 2020, puis mars."""
     return date(edition - 1, 9, 30) if edition <= 2020 else date(edition, 3, 31)
@@ -83,8 +90,11 @@ def raison_absence(texte: str):
         return "exempté"
     if re.search(r"planning stage|early planning|not in a position|not yet in a position", t):
         return "projet en préparation"
-    if re.search(r"^(no|tbd|tbc|reset|no end date|(data )?not provided)$", t):
+    if re.search(r"^(-|no|tbd|tbc|reset|no end date|no dca|not available|no departmental narrative"
+                 r"|(data )?not provided( by department)?|legal sensitivity .*)$", t):
         return "non fourni"
+    if re.search(r"^(inf|>\s*\d+%|cannot calculate .*|either zero or no .*|budget variance less than .*)$", t):
+        return "pas de valeur exacte"
     return None
 
 
@@ -121,7 +131,11 @@ def lire_date(texte: str, americain: bool = False) -> tuple:
 
 
 def _un_montant(texte: str):
-    t = propre(texte).replace("£", "").replace("%", "").replace(" ", "")
+    # « œ » et « $ » sont des « £ » mal enregistrés (vérifié dans les fichiers Excel d'origine).
+    t = re.sub(r"[£œ$ÿ%\s]", "", re.sub(r"\(as of .*\)$", "", propre(texte)))
+    if t == "-" and re.search(r"[£œ]", texte):
+        return 0.0  # affichage comptable d'un zéro
+    t = re.sub(r"(?<=\d)m$", "", t)
     # Une virgule n'est acceptée que comme séparateur de milliers : 1,234.5
     if re.fullmatch(r"-?(\d+|\d{1,3}(,\d{3})+)(\.\d+)?", t):
         return float(t.replace(",", ""))
@@ -139,6 +153,8 @@ def lire_montant(texte: str) -> tuple:
     if raison:
         return None, None, None, raison
     m = _un_montant(t)
+    if m is not None and abs(m) > MONTANT_MAX_M:
+        return None, None, None, "unité douteuse"
     return m, None, None, None if m is not None else "illisible"
 
 
@@ -169,12 +185,27 @@ def lire_categorie(texte: str) -> str:
 
 
 def lire_ministere(texte: str) -> str:
-    return propre(texte).upper()
+    """Sigle publié. Seules les écritures d'un même ministère à la même date sont réunies."""
+    t = propre(texte).upper()
+    if t.startswith("DOH"):
+        return "DH"
+    return {"DEFRA & DFT": "DEFRA", "DISCLOSURE AND BARRING SERVICE": "HO"}.get(t, t)
+
+
+def nom_simple(nom: str) -> str:
+    """Nom sans majuscules, ponctuation ni mots passe-partout. Les parenthèses sont gardées."""
+    n = re.sub(r"\b(programme|program|project|the)\b", " ", propre(nom).lower().replace("&", " and "))
+    return re.sub(r"[^a-z0-9]+", " ", n).strip() or propre(nom).lower()
+
+
+def lire_id(id_officiel: str) -> str:
+    """Le ministère de la Santé écrit DOH_ ou DH_ devant le même numéro, selon les années."""
+    return re.sub(r"^DOH_", "DH_", propre(id_officiel).upper())
 
 
 def cle_projet(id_officiel: str, nom: str) -> str:
     """R10 : identifiant officiel, sinon une clé provisoire faite avec le nom."""
-    i = propre(id_officiel).upper()
+    i = lire_id(id_officiel)
     if i:
         return i
     return "SANS-ID_" + re.sub(r"[^A-Z0-9]+", "-", propre(nom).upper()).strip("-")

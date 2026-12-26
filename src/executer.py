@@ -17,13 +17,15 @@ from databricks.sdk.service.workspace import ImportFormat, Language
 from connexion import RACINE, client, sql
 
 VOLUME = "/Volumes/workspace/bronze/fichiers"
-NOTEBOOKS = ["01_bronze", "02_silver"]
+NOTEBOOKS = ["01_bronze", "02_silver", "03_gold", "04_qualite"]
+MODULES = ["src/regles.py", "src/suivi.py", "src/dictionnaire.py", "donnees_reference/noms_relus.csv"]
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("editions", nargs="*", type=int)
     parser.add_argument("--sans-depot", action="store_true")
+    parser.add_argument("--depuis", choices=NOTEBOOKS, default=NOTEBOOKS[0], help="ne relance qu'à partir de ce notebook")
     args = parser.parse_args()
     w = client()
 
@@ -42,16 +44,18 @@ def main() -> None:
 
     dossier = f"/Workspace/Users/{w.current_user.me().user_name}/projet-clair"
     w.workspace.mkdirs(dossier)
-    w.workspace.upload(f"{dossier}/regles.py", (RACINE / "src" / "regles.py").read_bytes(),
-                       format=ImportFormat.RAW, overwrite=True)
-    for nom in NOTEBOOKS:
+    for module in map(RACINE.joinpath, MODULES):
+        if module.exists():
+            w.workspace.upload(f"{dossier}/{module.name}", module.read_bytes(), format=ImportFormat.RAW, overwrite=True)
+    a_lancer = NOTEBOOKS[NOTEBOOKS.index(args.depuis):]
+    for nom in a_lancer:
         w.workspace.upload(f"{dossier}/{nom}", (RACINE / "databricks" / f"{nom}.py").read_bytes(),
                            format=ImportFormat.SOURCE, language=Language.PYTHON, overwrite=True)
 
     debut = time.time()
     taches = [SubmitTask(task_key=nom, notebook_task=NotebookTask(notebook_path=f"{dossier}/{nom}"),
-                         depends_on=[TaskDependency(NOTEBOOKS[i - 1])] if i else None)
-              for i, nom in enumerate(NOTEBOOKS)]
+                         depends_on=[TaskDependency(a_lancer[i - 1])] if i else None)
+              for i, nom in enumerate(a_lancer)]
     attente = w.jobs.submit(run_name="projet-clair", tasks=taches)
     try:
         attente.result(timeout=timedelta(minutes=9))

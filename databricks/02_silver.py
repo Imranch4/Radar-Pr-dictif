@@ -20,7 +20,13 @@ CHAMPS = [champ for champ, _ in regles.COLONNES]
 
 # COMMAND ----------
 # 1. Redresser : jusqu'en 2020, un projet est une colonne ; ensuite, c'est une ligne.
+# Un fichier rangé dans la mauvaise édition par gov.uk est écarté (Defra en 2014, FCO en 2020).
 cellules = spark.table("workspace.bronze.cellule")
+premiers = (cellules.where("(edition <= 2020 AND colonne = 0) OR (edition > 2020 AND ligne = 0)")
+            .groupBy("edition", "fichier").agg(F.collect_list("valeur").alias("libelles")).collect())
+mal_ranges = [(l["edition"], l["fichier"]) for l in premiers if not regles.bonne_edition(l["libelles"], l["edition"])]
+copies = spark.createDataFrame(mal_ranges, "edition int, fichier string")
+cellules = cellules.join(F.broadcast(copies), ["edition", "fichier"], "left_anti")
 couche = F.col("edition") <= 2020
 droites = cellules.select(
     "edition", "fichier", "valeur",
@@ -40,7 +46,8 @@ for l in sorted(libelles, key=lambda l: (l["fichier"], l["position"])):
 corr = spark.createDataFrame(correspondance, "fichier string, position int, champ string, base_prix string")
 
 large = (droites.where("projet > 0").join(F.broadcast(corr.drop("base_prix")), ["fichier", "position"])
-         .groupBy("edition", "fichier", "projet").pivot("champ", CHAMPS).agg(F.first("valeur")))
+         .groupBy("edition", "fichier", "projet").pivot("champ", CHAMPS).agg(F.first("valeur"))
+         .where(" OR ".join(f"trim({c}) <> ''" for c in CHAMPS)))  # colonnes vides ajoutées par Excel
 prix = corr.where("champ = 'cout_total'").select("fichier", "base_prix")
 
 # COMMAND ----------
@@ -62,7 +69,8 @@ u_masquer = F.udf(lambda texte: regles.masquer(texte, NOMS))
 
 CHIFFRES = [*regles.MONTANTS, "ecart_annee_pct"]
 lu = (large.join(formats, "fichier").join(prix, "fichier", "left")
-      .withColumn("cle_projet", u_cle("id_officiel", "nom")).withColumn("nom", u_propre("nom")))
+      .withColumn("cle_projet", u_cle("id_officiel", "nom")).withColumn("nom", u_propre("nom"))
+      .withColumn("_id", F.udf(regles.lire_id)("id_officiel")))
 for c in ("date_debut", "date_fin"):
     lu = lu.withColumn(f"_{c}", u_date(c, "americain"))
 for c in CHIFFRES:
@@ -77,7 +85,7 @@ montants = [e for c in regles.MONTANTS for e in (
     F.col(f"_{c}.valeur").alias(f"{c}_m"), F.col(f"_{c}.bas").alias(f"{c}_bas_m"), F.col(f"_{c}.haut").alias(f"{c}_haut_m"))]
 projets = lu.where("nom <> ''").select(
     "edition", F.udf(regles.date_releve, T.DateType())("edition").alias("date_releve"),
-    "cle_projet", F.when(u_propre("id_officiel") != "", F.upper(u_propre("id_officiel"))).alias("id_officiel"),
+    "cle_projet", F.expr("nullif(_id, '')").alias("id_officiel"),
     "nom", F.udf(regles.lire_ministere)("ministere").alias("ministere"),
     F.udf(regles.lire_categorie)("categorie").alias("categorie"),
     F.col("_date_debut.valeur").alias("date_debut"), F.col("_date_fin.valeur").alias("date_fin"),
@@ -87,6 +95,9 @@ projets = lu.where("nom <> ''").select(
     F.col("_retenue.note").alias("note"), F.col("_retenue.origine").alias("note_origine"),
     *montants, F.col("_ecart_annee_pct.valeur").alias("ecart_annee_pct_publie"), "base_prix",
     *[u_masquer(c).alias(c) for c in regles.TEXTES], "fichier")
+# Un projet commun publié par deux ministères avec le même contenu n'est compté qu'une fois.
+contenu = [c for c in projets.columns if c not in ("fichier", "ministere")]
+projets = projets.orderBy("fichier").dropDuplicates(contenu)
 (projets.write.mode("overwrite").option("overwriteSchema", "true").saveAsTable("workspace.silver.projet_edition"))
 
 # 6. Tout ce qui n'a pas pu être lu, avec la raison.
@@ -95,6 +106,8 @@ rejets = [lu.where(F.col(f"_{c}.probleme").isNotNull()).select(
     for c in ("date_debut", "date_fin", "note_autorite", "note_ministere", *CHIFFRES)]
 schema_rejet = "edition int, cle_projet string, champ string, valeur_origine string, raison string"
 rejets.append(spark.createDataFrame(inconnus, schema_rejet))
+rejets.append(copies.select("edition", F.lit(None).cast("string").alias("cle_projet"), F.lit("fichier").alias("champ"),
+                            F.col("fichier").alias("valeur_origine"), F.lit("fichier rangé dans la mauvaise édition").alias("raison")))
 rejets.append(lu.where("nom = ''").select("edition", "cle_projet", F.lit("nom").alias("champ"),
                                          F.lit("").alias("valeur_origine"), F.lit("ligne sans nom de projet").alias("raison")))
 (reduce(lambda a, b: a.unionByName(b), rejets)
@@ -108,5 +121,7 @@ assert not doublons, f"Projets en double dans une édition : {doublons[:5]}"
 assert not [c for c in p.columns if "responsable" in c], "Le nom des responsables ne doit pas être en Silver"
 textes = [l[0] for l in p.select(F.lower(F.concat_ws(" ", "nom", *regles.TEXTES))).collect()]
 assert not [n for n in NOMS if any(n.lower() in t for t in textes)], "Un nom de responsable reste dans un texte"
-assert spark.table("workspace.silver.rejet").where("raison = 'illisible'").count() == 0, "Valeurs illisibles : voir silver.rejet"
+# Une seule valeur illisible est connue et acceptée : une faute de frappe d'origine (date de début « 1/012/2014 »).
+illisibles = [l.asDict() for l in spark.table("workspace.silver.rejet").where("raison = 'illisible' AND valeur_origine <> '1/012/2014'").collect()]
+assert not illisibles, f"Valeurs illisibles : {illisibles[:5]}"
 dbutils.notebook.exit(json.dumps({str(l["edition"]): l["count"] for l in p.groupBy("edition").count().collect()}))
