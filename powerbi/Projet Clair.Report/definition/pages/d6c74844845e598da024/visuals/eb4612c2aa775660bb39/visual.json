@@ -28,8 +28,8 @@
               },
               "queryRef": "Ministères.ministere",
               "nativeQueryRef": "ministere",
-              "displayName": "Ministère",
-              "active": true
+              "active": true,
+              "displayName": "Ministère"
             }
           ]
         },
@@ -67,11 +67,9 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "dataPoint": [
         {
@@ -141,6 +139,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

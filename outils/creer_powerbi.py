@@ -1,4 +1,4 @@
-"""Écrit tout le projet Power BI (modèle TMDL et 4 pages PBIR) à partir de ce fichier.
+"""Écrit tout le projet Power BI (modèle TMDL et 5 pages PBIR) à partir de ce fichier.
 
     python outils/creer_powerbi.py       (Power BI Desktop FERMÉ, sinon il écrasera ces fichiers)
 
@@ -41,7 +41,7 @@ TABLES = {
     "Notes": ("note", {"note": T, "ordre": E, "definition": T}, []),
     "Promesses": ("promesse", {"projet_id": T, "edition": E, "ministere": T, "categorie": T, "note": T, "date_fin": J, "fin_annee": D, "ecart_mois": D,
                                "retard_important": E, "retard_grave": E, "premiere_date_fin": J, "ecart_total_mois": D, "definition_douteuse": B,
-                               "annees_restantes": D, "budget_annee_m": D, "prevision_annee_m": D, "commentaire_planning": T, "commentaire_note": T}, [
+                               "annees_restantes": D, "budget_annee_m": D, "prevision_annee_m": D, "commentaire_planning": T, "commentaire_note": T, "date_fin_precedente": J, "contradiction": B}, [
         ("Projets suivis", "DISTINCTCOUNT ( Promesses[projet_id] )", ENTIER, "Projets présents dans le rapport choisi."),
         ("Projets comparés", "COUNT ( Promesses[retard_important] )", ENTIER, "Projets dont la date de fin est connue dans ce rapport et dans le précédent."),
         ("Retards importants", "SUM ( Promesses[retard_important] ) + 0", ENTIER, "La date de fin a reculé d'au moins 6 mois depuis le rapport précédent (R4)."),
@@ -52,6 +52,10 @@ TABLES = {
         ("Première promesse", f"IF ( {UN_PROJET}, MIN ( Promesses[premiere_date_fin] ) )", DATE, "Première date de fin connue."),
         ("Dernière promesse", f"IF ( {UN_PROJET}, {DERNIER.format('MAX ( Promesses[date_fin] )')} )", DATE, "Date de fin du rapport le plus récent."),
         ("Recul total en années", f"IF ( {UN_PROJET}, DIVIDE ( {DERNIER.format('MAX ( Promesses[ecart_total_mois] )')}, 12 ) )", UN, "Entre la première et la dernière promesse."),
+        ("Contradictions", "CALCULATE ( COUNTROWS ( Promesses ), KEEPFILTERS ( Promesses[contradiction] = TRUE () ) ) + 0", ENTIER,
+         "Le commentaire dit que la date de fin n'a pas changé, mais la date publiée a reculé d'au moins 6 mois."),
+        ("Contradictions, tous rapports", "CALCULATE ( [Contradictions], REMOVEFILTERS () )", ENTIER, "Depuis 2013. Seuls les commentaires récents ont une phrase type facile à reconnaître."),
+        ("Part des retards contredits", "DIVIDE ( [Contradictions], [Retards importants] )", POURCENT, "Parmi les retards importants du rapport choisi."),
         ("Rapports lus", "COUNTROWS ( Promesses )", ENTIER, "Nombre de rapports annuels où le projet apparaît."),
     ]),
     "Prévisions": ("prevision", {"projet_id": T, "edition": E, "ministere": T, "categorie": T, "note": T, "rang": E, "dans_la_liste": B, "risque": D, "cas_compares": E,
@@ -322,8 +326,31 @@ def page_radar() -> list:
     ]
 
 
+def page_verifier() -> list:
+    nombre = mes("Promesses", "Contradictions")
+    return [
+        bandeau("À vérifier : le texte dit « inchangé », la date dit autre chose"),
+        ("edition", 1540, 14, 356, 70, liste("Éditions", "edition", "Rapport", "2026L", deroulante=True)),
+        *cartes(24, 1100, [("Promesses", "Contradictions"), ("Promesses", "Part des retards contredits"), ("Promesses", "Contradictions, tous rapports")]),
+        ("annees", 24, 228, 1086, 250, visuel("clusteredColumnChart", {"Category": [col("Éditions", "edition", "Rapport")], "Y": [nombre]},
+                                              "Contradictions par rapport", (col("Éditions", "edition"), "Ascending"), teintes([(nombre, BLEU)], True))),
+        ("lecture", 1140, 96, 756, 382, note(
+            "Pourquoi cette page\n"
+            "• Dans le même fichier officiel, une colonne donne la date de fin et un commentaire l'explique.\n"
+            "• Ici, le commentaire dit que la date n'a pas changé, alors que la colonne montre un recul d'au moins 6 mois depuis le rapport précédent.\n"
+            "• On ne peut pas savoir lequel des deux est juste : commentaire pas mis à jour, ou date mal saisie ? C'est une question à poser au chef de projet.\n"
+            "• Aucune prédiction ici, et aucune IA : une comparaison de textes et de dates.", 14)),
+        ("liste", 24, 492, 1872, 502, tableau([
+            (col("Projets", "projet", "Projet"), 470), (col("Promesses", "ministere", "Ministère"), 110), (col("Promesses", "date_fin_precedente", "Date du rapport précédent"), 200),
+            (col("Promesses", "date_fin", "Date de ce rapport"), 160), (col("Promesses", "ecart_mois", "Écart (mois)"), 120), (col("Promesses", "commentaire_planning", "Ce que dit le commentaire officiel (anglais)"), 750)],
+            "Les projets à vérifier, du plus grand écart au plus petit", (col("Promesses", "ecart_mois"), "Descending"), 11), [filtre("Promesses", "contradiction", ["true"])]),
+        bas("Repérage automatique de la phrase « end-date remained the same » et de ses variantes : d'autres contradictions, écrites autrement, peuvent exister."),
+    ]
+
+
 # page : (titre, contenu, [(source, cible) sans filtre entre eux])
 PAGES = {"machine": ("Machine à remonter le temps", page_machine, []), "portefeuille": ("Portefeuille", page_portefeuille, [("edition", "annees")]),
+         "verifier": ("À vérifier", page_verifier, [("edition", "annees")]),
          "fiche": ("Fiche projet", page_fiche, []), "radar": ("Radar", page_radar, [])}
 
 

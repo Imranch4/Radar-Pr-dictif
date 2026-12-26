@@ -138,11 +138,9 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "values": [
         {
@@ -339,13 +337,13 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
       {
         "name": "a7b9b643cf5153a186d6",
-        "type": "Categorical",
         "field": {
           "Column": {
             "Expression": {
@@ -356,6 +354,7 @@
             "Property": "definition_douteuse"
           }
         },
+        "type": "Categorical",
         "filter": {
           "Version": 2,
           "From": [

@@ -13,6 +13,9 @@ import pandas as pd
 from connexion import RACINE, client, sql
 
 DOSSIER = Path("C:/Users/Public/projet-clair")
+# Le début du commentaire dit que la date de fin n'a pas changé, sans dire aussi qu'elle a augmenté.
+INCHANGE = r"""(lower(left(commentaire_planning, 260)) RLIKE 'end.?date.{0,40}(remained|remains) (the same|unchanged|schedule|at )'
+              AND NOT lower(left(commentaire_planning, 260)) RLIKE '(increased| changed) from')"""
 ANNEE = "round(year({0}) + (month({0}) - 1) / 12, 2)"
 # table -> (requête, {colonne: type})
 E, D, T, J, B = "Int64", "float64", "str", "date", "bool"
@@ -26,10 +29,11 @@ TABLES = {
     "note": ("SELECT note, ordre, definition FROM dim_note ORDER BY ordre", {"note": T, "ordre": E, "definition": T}),
     "promesse": (f"""SELECT projet_id, edition, ministere, categorie, note, date_fin, {ANNEE.format('date_fin')}, ecart_mois, int(retard_important), int(retard_grave),
                      premiere_date_fin, ecart_total_mois, max(coalesce(definition_a_verifier, false)) OVER (PARTITION BY projet_id ORDER BY edition),
-                     annees_restantes, budget_annee_m, prevision_annee_m, commentaire_planning, commentaire_note FROM fait_promesse ORDER BY edition, projet_id""",
+                     annees_restantes, budget_annee_m, prevision_annee_m, commentaire_planning, commentaire_note, date_fin_precedente,
+                     coalesce(ecart_mois >= 6 AND {INCHANGE}, false) FROM fait_promesse ORDER BY edition, projet_id""",
                  {"projet_id": T, "edition": E, "ministere": T, "categorie": T, "note": T, "date_fin": J, "fin_annee": D, "ecart_mois": D, "retard_important": E,
                   "retard_grave": E, "premiere_date_fin": J, "ecart_total_mois": D, "definition_douteuse": B, "annees_restantes": D, "budget_annee_m": D,
-                  "prevision_annee_m": D, "commentaire_planning": T, "commentaire_note": T}),
+                  "prevision_annee_m": D, "commentaire_planning": T, "commentaire_note": T, "date_fin_precedente": J, "contradiction": B}),
     "prevision": (f"""SELECT p.projet_id, p.edition, f.ministere, f.categorie, f.note, p.rang, p.rang <= 10, p.risque, p.cas_compares, p.cas_en_retard,
                       concat(p.cas_en_retard, ' cas sur ', p.cas_compares), p.passe, p.mois_bas, p.mois_haut, p.date_promise, p.date_basse, p.date_haute,
                       {ANNEE.format('p.date_basse')}, {ANNEE.format('p.date_haute')}, p.issue, p.ecart_reel_mois,

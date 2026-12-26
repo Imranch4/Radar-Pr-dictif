@@ -56,6 +56,21 @@ table Promesses
 		formatString: #,0
 		lineageTag: bccd0ee8-58d9-57a0-a4ca-09f1701eba4e
 
+	/// Le commentaire dit que la date de fin n'a pas changé, mais la date publiée a reculé d'au moins 6 mois.
+	measure Contradictions = CALCULATE ( COUNTROWS ( Promesses ), KEEPFILTERS ( Promesses[contradiction] = TRUE () ) ) + 0
+		formatString: #,0
+		lineageTag: 722c4cfb-47bb-54af-a1d7-6983b18253a0
+
+	/// Depuis 2013. Seuls les commentaires récents ont une phrase type facile à reconnaître.
+	measure 'Contradictions, tous rapports' = CALCULATE ( [Contradictions], REMOVEFILTERS () )
+		formatString: #,0
+		lineageTag: 41d93fae-9d1f-5dd6-8149-3a0619a3bc2f
+
+	/// Parmi les retards importants du rapport choisi.
+	measure 'Part des retards contredits' = DIVIDE ( [Contradictions], [Retards importants] )
+		formatString: 0 %;-0 %;0 %
+		lineageTag: 428914d8-c9e7-5324-91a1-a9b0d3071788
+
 	column projet_id
 		dataType: string
 		lineageTag: baf5ea91-00bf-5d74-8564-a7cdab3c39f7
@@ -215,6 +230,25 @@ table Promesses
 
 		annotation SummarizationSetBy = User
 
+	column date_fin_precedente
+		dataType: dateTime
+		formatString: mm/yyyy
+		lineageTag: df4c1ca0-2fbb-5bb3-b1d4-dd0815cc0928
+		summarizeBy: none
+		sourceColumn: date_fin_precedente
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column contradiction
+		dataType: boolean
+		lineageTag: 043720c6-6a24-511a-adde-a7cfbfa3f8d1
+		summarizeBy: none
+		sourceColumn: contradiction
+
+		annotation SummarizationSetBy = User
+
 	partition promesse = m
 		mode: import
 		source =
@@ -224,3 +258,4 @@ table Promesses
 				    Source
 
 	annotation PBI_ResultType = Table
+

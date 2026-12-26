@@ -1,4 +1,4 @@
-table 'Éditions'
+table Éditions
 	lineageTag: e09b7752-9312-5a81-845d-efcb4a829b00
 
 	column edition
@@ -31,3 +31,4 @@ table 'Éditions'
 				    Source
 
 	annotation PBI_ResultType = Table
+

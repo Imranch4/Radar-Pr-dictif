@@ -1,4 +1,4 @@
-table 'Catégories'
+table Catégories
 	lineageTag: b9400f10-f46a-5e24-8ee5-3a84e1143faa
 
 	column categorie
@@ -29,3 +29,4 @@ table 'Catégories'
 				    Source
 
 	annotation PBI_ResultType = Table
+

@@ -28,8 +28,8 @@
               },
               "queryRef": "Éditions.edition",
               "nativeQueryRef": "edition",
-              "displayName": "Rapport",
-              "active": true
+              "active": true,
+              "displayName": "Rapport"
             }
           ]
         },
@@ -67,11 +67,9 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "dataPoint": [
         {
@@ -168,6 +166,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

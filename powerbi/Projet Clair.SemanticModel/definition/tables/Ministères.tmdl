@@ -1,4 +1,4 @@
-table 'Ministères'
+table Ministères
 	lineageTag: 9b259caa-768b-55e5-9272-d19537d42ed9
 
 	column ministere
@@ -27,3 +27,4 @@ table 'Ministères'
 				    Source
 
 	annotation PBI_ResultType = Table
+

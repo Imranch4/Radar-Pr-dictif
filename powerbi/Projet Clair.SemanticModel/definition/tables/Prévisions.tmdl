@@ -1,4 +1,4 @@
-table 'Prévisions'
+table Prévisions
 	lineageTag: 561a88ee-98d5-5e99-8c57-4d50fb593f61
 
 	/// Bas de la fourchette à 80 %.
@@ -234,3 +234,4 @@ table 'Prévisions'
 				    Source
 
 	annotation PBI_ResultType = Table
+

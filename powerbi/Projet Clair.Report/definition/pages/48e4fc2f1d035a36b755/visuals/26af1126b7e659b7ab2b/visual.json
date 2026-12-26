@@ -183,11 +183,9 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "values": [
         {
@@ -426,13 +424,13 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
       {
         "name": "65922d67126d51549647",
-        "type": "Categorical",
         "field": {
           "Column": {
             "Expression": {
@@ -443,6 +441,7 @@
             "Property": "dans_la_liste"
           }
         },
+        "type": "Categorical",
         "filter": {
           "Version": 2,
           "From": [

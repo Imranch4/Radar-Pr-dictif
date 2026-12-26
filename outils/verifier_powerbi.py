@@ -42,7 +42,8 @@ CHIFFRES = [
      f"SELECT count_if(ecart_reel_mois BETWEEN mois_bas AND mois_haut) / count(ecart_reel_mois) FROM {P} WHERE edition BETWEEN 2022 AND 2025"),
     ("Radar", "Radar, sur 40 signalés", "[Radar, sur 40 signalés]", f"SELECT count(*) FROM {P} WHERE edition BETWEEN 2022 AND 2025 AND rang <= 10 AND issue = 'retard'"),
     ("Radar", "Au hasard, sur 40", "[Au hasard, sur 40]", f"SELECT sum(v) FROM (SELECT 10 * avg(int(issue = 'retard')) AS v FROM {P} WHERE edition BETWEEN 2022 AND 2025 GROUP BY edition)"),
-    ("Radar", "Projets signalés, 2026", "CALCULATE(COUNTROWS('Prévisions'), 'Prévisions'[dans_la_liste] = TRUE(), 'Éditions'[edition] = 2026)", f"SELECT count(*) FROM {P} WHERE edition = 2026 AND rang <= 10"),
+    ("À vérifier", "Contradictions, 2026", "CALCULATE([Contradictions], 'Éditions'[edition] = 2026)",
+     "SELECT count(*) FROM workspace.gold.fait_promesse WHERE edition = 2026 AND date_fin >= add_months(date_fin_precedente, 6) AND instr(replace(lower(commentaire_planning), 'remains', 'remained'), 'at 25/26-q4 remained the same') > 0"),
 ]
 
 

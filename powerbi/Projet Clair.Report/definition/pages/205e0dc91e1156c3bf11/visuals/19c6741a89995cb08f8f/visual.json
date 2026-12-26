@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "19c6741a89995cb08f8f",
+  "position": {
+    "x": 391,
+    "y": 90,
+    "z": 4000,
+    "height": 124,
+    "width": 353,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Promesses"
+                    }
+                  },
+                  "Property": "Part des retards contredits"
+                }
+              },
+              "queryRef": "Promesses.Part des retards contredits",
+              "nativeQueryRef": "Part des retards contredits"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

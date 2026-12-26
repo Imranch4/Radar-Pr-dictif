@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "205e0dc91e1156c3bf11",
+  "displayName": "À vérifier",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "0454426fdb49549a8cb1",
+      "target": "7c1ca24a815f52329234",
+      "type": "NoFilter"
+    }
+  ]
+}
