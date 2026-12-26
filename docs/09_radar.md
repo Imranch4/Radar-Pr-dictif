@@ -1,0 +1,61 @@
+# Étape 9 : le radar
+
+## Règles écrites avant de voir un résultat (26 décembre 2026)
+
+**La question posée :** ce projet annoncera-t-il un retard d'au moins 6 mois dans le prochain rapport ?
+
+1. **Point de départ : les projets comparables** (règles R13 à R15). Sur les cas passés du même groupe, quelle part a eu un retard important ?
+2. **Un projet disparu ou sans date** compte comme « retard non confirmé », comme dans le test final. Le risque affiché est donc plutôt sous-estimé.
+3. **Correction par des indices.** Si une caractéristique est deux fois plus fréquente chez les projets en retard, la cote du projet est multipliée par deux.
+4. **Fourchette à 80 % :** entre le 10e et le 90e centile des décalages du groupe.
+5. **Catégorie manquante :** elle n'est reprise que des éditions déjà parues à la date de la prévision.
+
+**Quatre versions comparées**, de la plus simple à la plus complète : groupes seuls ; + passé du projet ; + note officielle ; + dépassement du budget annuel.
+
+**Règle de choix :** la mesure est la chance qu'un projet en retard soit classé avant un projet sans retard (0,5 = hasard), en moyenne sur les éditions 2018, 2019 et 2021. Une version plus complète n'est retenue que si elle gagne au moins 0,02.
+
+Les éditions 2023 à 2026 ne sont pas chargées pendant le réglage.
+
+## Résultat du réglage
+
+Chance qu'un projet en retard soit classé avant un projet sans retard (0,5 = hasard) :
+
+| Version | 2018 | 2019 | 2021 | Moyenne |
+|---|---|---|---|---|
+| V1 groupes seuls | 0,651 | 0,545 | 0,570 | 0,589 |
+| V2 + passé du projet | 0,643 | 0,550 | 0,562 | 0,585 |
+| **V3 + passé et note (retenue)** | 0,782 | 0,583 | 0,684 | **0,683** |
+| V4 + passé, note et budget | 0,761 | 0,555 | 0,683 | 0,666 |
+| *Note officielle seule* | 0,730 | 0,610 | 0,660 | 0,667 |
+
+Vrais retards trouvés dans une liste de 10 (résultat moyen en cas d'égalité) :
+
+| | 2018 | 2019 | 2021 | Total sur 30 |
+|---|---|---|---|---|
+| **V3** | 3,7 | 3,0 | 4,0 | **10,7** |
+| Note officielle | 3,3 | 1,7 | 3,0 | 8,0 |
+| Au hasard | 1,1 | 1,4 | 1,8 | 4,3 |
+
+La fourchette à 80 % contient la réalité dans 268 cas sur 325, soit 82 %.
+
+## Ce qu'il faut en penser
+
+- Sur ces trois éditions, le radar fait mieux que le hasard, et **à peine mieux que la note officielle**. L'écart est trop petit pour conclure.
+- **La cible de 6 sur 10 paraît hors de portée** : le radar trouve ici 3 à 4 vrais retards sur 10. La cible n'est pas modifiée ; le test final dira le vrai chiffre.
+- Le passé du projet n'apporte rien quand on l'ajoute seul.
+- Je n'ai pas essayé d'autres versions : avec 58 retards seulement, on finirait par en trouver une bonne par hasard.
+- Ces chiffres ont servi à choisir : ils sont plutôt optimistes. Seul le test final (étape 10) compte.
+
+## Lire une ligne du radar
+
+Exemple, édition 2026, rang 1 : East Coast Mainline Programme. Risque estimé 53 %. Dans son groupe (infrastructure, fin dans moins de 2 ans), 18 cas passés sur 60 ont eu un retard important. Le projet est noté rouge et a déjà glissé, ce qui augmente le risque. Fin promise : mai 2027. Fourchette à 80 % : de mai 2027 à mai 2031.
+
+La fourchette vient du groupe seul : elle ne tient pas compte de la note ni du passé du projet.
+
+## Dans Databricks
+
+`gold.fait_prevision` contient les éditions 2018, 2019, 2021 et 2026 (548 prévisions). Les éditions 2022 à 2025 seront ajoutées par le test final. Relancer : `python src/executer.py --sans-depot --depuis 06_radar`. Les 397 prévisions de 2018, 2019 et 2021 sont identiques sur le PC et dans Databricks.
+
+## Reste à faire
+
+La comparaison avec et sans les signaux faibles (règle R21) attend que l'IA ait lu assez de commentaires. Le radar principal n'en dépend pas.

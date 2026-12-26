@@ -3,6 +3,7 @@
 Usage : python src/executer.py 2025 2026
         python src/executer.py --sans-depot   (relance seulement les calculs)
         python src/executer.py --sans-depot --depuis 05_signaux   (range les signaux lus par l'IA)
+        python src/executer.py --sans-depot --depuis 06_radar     (calcule le radar)
 """
 import argparse
 import io
@@ -19,15 +20,15 @@ from connexion import RACINE, client, sql
 
 VOLUME = "/Volumes/workspace/bronze/fichiers"
 NOTEBOOKS = ["01_bronze", "02_silver", "03_gold", "04_qualite"]
-SIGNAUX = "05_signaux"  # lancé à part, quand l'IA a lu les commentaires
-MODULES = ["src/regles.py", "src/suivi.py", "src/dictionnaire.py", "src/signaux.py", "donnees_reference/noms_relus.csv"]
+SIGNAUX, RADAR = "05_signaux", "06_radar"  # lancés à part, avec --depuis
+MODULES = ["src/regles.py", "src/suivi.py", "src/dictionnaire.py", "src/signaux.py", "src/radar.py", "donnees_reference/noms_relus.csv"]
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("editions", nargs="*", type=int)
     parser.add_argument("--sans-depot", action="store_true")
-    parser.add_argument("--depuis", choices=[*NOTEBOOKS, SIGNAUX], default=NOTEBOOKS[0], help="ne relance qu'à partir de ce notebook")
+    parser.add_argument("--depuis", choices=[*NOTEBOOKS, SIGNAUX, RADAR], default=NOTEBOOKS[0], help="ne relance qu'à partir de ce notebook")
     args = parser.parse_args()
     w = client()
 
@@ -52,7 +53,7 @@ def main() -> None:
     if args.depuis == SIGNAUX:
         chemin = RACINE / "data" / "interim" / "signaux.jsonl"
         w.files.upload(f"{VOLUME}/signaux/{chemin.name}", io.BytesIO(chemin.read_bytes()), overwrite=True)
-    a_lancer = [SIGNAUX] if args.depuis == SIGNAUX else NOTEBOOKS[NOTEBOOKS.index(args.depuis):]
+    a_lancer = [args.depuis] if args.depuis in (SIGNAUX, RADAR) else NOTEBOOKS[NOTEBOOKS.index(args.depuis):]
     for nom in a_lancer:
         w.workspace.upload(f"{dossier}/{nom}", (RACINE / "databricks" / f"{nom}.py").read_bytes(),
                            format=ImportFormat.SOURCE, language=Language.PYTHON, overwrite=True)
