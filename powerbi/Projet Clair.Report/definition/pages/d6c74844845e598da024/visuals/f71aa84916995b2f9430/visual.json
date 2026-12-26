@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "f71aa84916995b2f9430",
+  "position": {
+    "x": 1156,
+    "y": 90,
+    "z": 6000,
+    "height": 124,
+    "width": 363,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Promesses"
+                    }
+                  },
+                  "Property": "Part en retard"
+                }
+              },
+              "queryRef": "Promesses.Part en retard",
+              "nativeQueryRef": "Part en retard"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

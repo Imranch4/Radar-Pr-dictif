@@ -1,0 +1,5 @@
+/// Dossier des fichiers Parquet. À changer ici si le rapport est ouvert sur un autre PC.
+expression Dossier = "C:\Users\Public\projet-clair" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bc26386d-f2e5-5cb0-b99a-d15ca0ae1ec3
+
+	annotation PBI_ResultType = Text

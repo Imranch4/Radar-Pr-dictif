@@ -1,0 +1,20 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Dossier", "edition", "projet", "ministere", "categorie", "note", "promesse", "prevision", "preuve"]
+
+ref table 'Éditions'
+ref table Projets
+ref table 'Ministères'
+ref table 'Catégories'
+ref table Notes
+ref table Promesses
+ref table 'Prévisions'
+ref table Preuve

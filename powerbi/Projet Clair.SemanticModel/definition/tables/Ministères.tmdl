@@ -1,0 +1,29 @@
+table 'Ministères'
+	lineageTag: 9b259caa-768b-55e5-9272-d19537d42ed9
+
+	column ministere
+		dataType: string
+		isKey
+		lineageTag: a92088c5-8970-5a05-a09e-51d7bce8148c
+		summarizeBy: none
+		sourceColumn: ministere
+
+		annotation SummarizationSetBy = User
+
+	column nom_complet
+		dataType: string
+		lineageTag: bb478a0e-e0bf-5369-99a8-6b8697fafd38
+		summarizeBy: none
+		sourceColumn: nom_complet
+
+		annotation SummarizationSetBy = User
+
+	partition ministere = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(Dossier & "\ministere.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

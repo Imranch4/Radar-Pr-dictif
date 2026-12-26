@@ -1,0 +1,39 @@
+relationship 7f8dc677-2a08-5c0d-ac81-c885f2d2acf5
+	fromColumn: Promesses.projet_id
+	toColumn: Projets.projet_id
+
+relationship f4a77529-5fee-5a7b-b612-c6ebd11bdde7
+	fromColumn: Promesses.edition
+	toColumn: 'Éditions'.edition
+
+relationship d87d9347-601c-5b5a-865a-6d42f307ea6f
+	fromColumn: Promesses.ministere
+	toColumn: 'Ministères'.ministere
+
+relationship 4ae5722d-815a-5a65-986a-1967228c5077
+	fromColumn: Promesses.categorie
+	toColumn: 'Catégories'.categorie
+
+relationship f969ecae-0090-5820-83c9-fec2698d1b5d
+	fromColumn: Promesses.note
+	toColumn: Notes.note
+
+relationship 9eda2438-9c30-5c44-8cd0-f6f45d54a4f8
+	fromColumn: 'Prévisions'.projet_id
+	toColumn: Projets.projet_id
+
+relationship 304de86b-a10d-5585-a967-3575123b3eb0
+	fromColumn: 'Prévisions'.edition
+	toColumn: 'Éditions'.edition
+
+relationship ff201fa7-af28-5a3f-af72-5d8fa7a40e5b
+	fromColumn: 'Prévisions'.ministere
+	toColumn: 'Ministères'.ministere
+
+relationship 9081d8b3-160a-5a04-bcd1-a0ec5c4d8653
+	fromColumn: 'Prévisions'.categorie
+	toColumn: 'Catégories'.categorie
+
+relationship c5efb4ad-77a1-56a1-9bee-eae0ced3a5f4
+	fromColumn: 'Prévisions'.note
+	toColumn: Notes.note

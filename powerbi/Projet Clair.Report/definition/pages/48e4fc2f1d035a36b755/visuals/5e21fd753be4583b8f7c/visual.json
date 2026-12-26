@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "5e21fd753be4583b8f7c",
+  "position": {
+    "x": 1140,
+    "y": 672,
+    "z": 9000,
+    "height": 322,
+    "width": 756,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Comment lire cette page",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• La liste aide à choisir par où commencer. Elle ne prédit pas : au test final, 12 projets signalés sur 40 ont vraiment eu un retard important.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• La cible était de 24 : elle est ratée. Le radar ne fait pas mieux que la note officielle.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• La fourchette de dates, elle, a été juste 8 fois sur 10 (cible : de 7 à 9).",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• « Non confirmé » : le projet a disparu du rapport suivant, ou sa date n'est plus publiée.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

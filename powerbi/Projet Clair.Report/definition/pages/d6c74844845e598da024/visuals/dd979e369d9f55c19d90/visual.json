@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "dd979e369d9f55c19d90",
+  "position": {
+    "x": 24,
+    "y": 1008,
+    "z": 12000,
+    "height": 66,
+    "width": 1872,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "La part en retard divise par les projets comparés (date connue dans deux rapports). 2021 couvre 18 mois. Le tableau écarte les projets dont une date a bougé de plus de 10 ans en un rapport.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Source : rapports annuels GMPP, gov.uk (Open Government Licence v3.0). Projet personnel, sans lien avec Framatome.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

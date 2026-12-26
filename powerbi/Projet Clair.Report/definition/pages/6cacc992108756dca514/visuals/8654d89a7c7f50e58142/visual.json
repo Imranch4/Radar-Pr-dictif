@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "8654d89a7c7f50e58142",
+  "position": {
+    "x": 1630,
+    "y": 90,
+    "z": 7000,
+    "height": 124,
+    "width": 266,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Promesses"
+                    }
+                  },
+                  "Property": "Rapports lus"
+                }
+              },
+              "queryRef": "Promesses.Rapports lus",
+              "nativeQueryRef": "Rapports lus"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
