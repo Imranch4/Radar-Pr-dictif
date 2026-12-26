@@ -69,3 +69,23 @@ Le premier réglage était faible. **Un seul** autre essai est fait, avant le te
 - **Cinq familles d'indices**, testées une par une, puis toutes ensemble : temps (reste à faire, part écoulée, ancienneté), taille (budget, coût), ministère, trajectoire (note qui se dégrade, nombre de retards), mots (listes de mots fixées d'avance, cherchées dans les commentaires).
 - **Règle de choix :** la meilleure version remplace le radar actuel si elle classe mieux d'au moins 0,02 en moyenne, dans au moins 4 éditions sur 6, sans trouver moins de retards. Sinon, le radar actuel reste.
 - *À dire :* les listes de mots ont été écrites après la lecture de 80 commentaires (étape 8), sans connaître la suite de ces projets.
+
+### Résultat : aucune amélioration, le radar actuel est gardé
+
+| Version | Classement moyen (0,5 = hasard) | Vrais retards trouvés sur 60 |
+|---|---|---|
+| Hasard | 0,500 | 8,2 |
+| Note officielle | 0,631 | 15,0 |
+| **Radar actuel (V3)** | 0,630 | **18,3** |
+| Régression, mêmes indices | 0,641 | 19,8 |
+| + mots | 0,639 | 20,0 |
+| + temps | 0,638 | 20,0 |
+| + trajectoire | 0,643 | 19,5 |
+| + taille | 0,629 | 16,0 |
+| + ministère | 0,609 | 8,0 |
+| + tout | 0,610 | 11,0 |
+
+- Aucune version ne gagne les 0,02 demandés. Les écarts de 1 ou 2 retards sur 60 peuvent venir du hasard.
+- **Ajouter tous les indices fait moins bien** : avec 110 retards en 6 éditions, le calcul apprend des coïncidences.
+- Sur ces six éditions, le radar ne classe pas mieux l'ensemble des projets que la note officielle ; il trouve un peu plus de retards dans ses 10 premiers.
+- Conclusion : la limite semble venir des données publiées, plus que du calcul testé ici. Le code de l'essai est gardé dans `src/modele.py` et `src/ameliorer_radar.py`, mais le radar ne l'utilise pas.

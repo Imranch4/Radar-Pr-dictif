@@ -1,0 +1,401 @@
+{
+ "retenue": "Radar actuel (V3)",
+ "mesures": {
+  "Note officielle": [
+   {
+    "edition": 2015,
+    "projets": 151,
+    "retards": 18,
+    "classement": 0.6635338345864662,
+    "trouves": 4.0
+   },
+   {
+    "edition": 2016,
+    "projets": 128,
+    "retards": 20,
+    "classement": 0.5643518518518519,
+    "trouves": 1.8571428571428572
+   },
+   {
+    "edition": 2017,
+    "projets": 122,
+    "retards": 14,
+    "classement": 0.558531746031746,
+    "trouves": 1.09375
+   },
+   {
+    "edition": 2018,
+    "projets": 118,
+    "retards": 13,
+    "classement": 0.73003663003663,
+    "trouves": 3.3243243243243246
+   },
+   {
+    "edition": 2019,
+    "projets": 115,
+    "retards": 16,
+    "classement": 0.610479797979798,
+    "trouves": 1.7027027027027026
+   },
+   {
+    "edition": 2021,
+    "projets": 164,
+    "retards": 29,
+    "classement": 0.6601532567049808,
+    "trouves": 3.0
+   }
+  ],
+  "Radar actuel (V3)": [
+   {
+    "edition": 2015,
+    "projets": 151,
+    "retards": 18,
+    "classement": 0.6950710108604845,
+    "trouves": 3.6
+   },
+   {
+    "edition": 2016,
+    "projets": 128,
+    "retards": 20,
+    "classement": 0.4546296296296296,
+    "trouves": 1.0
+   },
+   {
+    "edition": 2017,
+    "projets": 122,
+    "retards": 14,
+    "classement": 0.5796957671957672,
+    "trouves": 3.0
+   },
+   {
+    "edition": 2018,
+    "projets": 118,
+    "retards": 13,
+    "classement": 0.7816849816849817,
+    "trouves": 3.6666666666666665
+   },
+   {
+    "edition": 2019,
+    "projets": 115,
+    "retards": 16,
+    "classement": 0.5827020202020202,
+    "trouves": 3.0
+   },
+   {
+    "edition": 2021,
+    "projets": 164,
+    "retards": 29,
+    "classement": 0.6839080459770115,
+    "trouves": 4.0
+   }
+  ],
+  "M0 mêmes indices": [
+   {
+    "edition": 2015,
+    "projets": 151,
+    "retards": 18,
+    "classement": 0.768170426065163,
+    "trouves": 5.0
+   },
+   {
+    "edition": 2016,
+    "projets": 128,
+    "retards": 20,
+    "classement": 0.4736111111111111,
+    "trouves": 1.5
+   },
+   {
+    "edition": 2017,
+    "projets": 122,
+    "retards": 14,
+    "classement": 0.6111111111111112,
+    "trouves": 3.0
+   },
+   {
+    "edition": 2018,
+    "projets": 118,
+    "retards": 13,
+    "classement": 0.7384615384615385,
+    "trouves": 3.0
+   },
+   {
+    "edition": 2019,
+    "projets": 115,
+    "retards": 16,
+    "classement": 0.6126893939393939,
+    "trouves": 4.0
+   },
+   {
+    "edition": 2021,
+    "projets": 164,
+    "retards": 29,
+    "classement": 0.6420178799489145,
+    "trouves": 3.3333333333333335
+   }
+  ],
+  "M0 + ministere": [
+   {
+    "edition": 2015,
+    "projets": 151,
+    "retards": 18,
+    "classement": 0.7420634920634921,
+    "trouves": 2.0
+   },
+   {
+    "edition": 2016,
+    "projets": 128,
+    "retards": 20,
+    "classement": 0.412962962962963,
+    "trouves": 0.0
+   },
+   {
+    "edition": 2017,
+    "projets": 122,
+    "retards": 14,
+    "classement": 0.593915343915344,
+    "trouves": 0.0
+   },
+   {
+    "edition": 2018,
+    "projets": 118,
+    "retards": 13,
+    "classement": 0.717948717948718,
+    "trouves": 2.0
+   },
+   {
+    "edition": 2019,
+    "projets": 115,
+    "retards": 16,
+    "classement": 0.6259469696969697,
+    "trouves": 3.0
+   },
+   {
+    "edition": 2021,
+    "projets": 164,
+    "retards": 29,
+    "classement": 0.5593869731800766,
+    "trouves": 1.0
+   }
+  ],
+  "M0 + mots": [
+   {
+    "edition": 2015,
+    "projets": 151,
+    "retards": 18,
+    "classement": 0.7176274018379282,
+    "trouves": 4.0
+   },
+   {
+    "edition": 2016,
+    "projets": 128,
+    "retards": 20,
+    "classement": 0.48055555555555557,
+    "trouves": 2.0
+   },
+   {
+    "edition": 2017,
+    "projets": 122,
+    "retards": 14,
+    "classement": 0.6084656084656085,
+    "trouves": 2.0
+   },
+   {
+    "edition": 2018,
+    "projets": 118,
+    "retards": 13,
+    "classement": 0.7230769230769231,
+    "trouves": 2.0
+   },
+   {
+    "edition": 2019,
+    "projets": 115,
+    "retards": 16,
+    "classement": 0.639520202020202,
+    "trouves": 4.0
+   },
+   {
+    "edition": 2021,
+    "projets": 164,
+    "retards": 29,
+    "classement": 0.6661558109833972,
+    "trouves": 6.0
+   }
+  ],
+  "M0 + taille": [
+   {
+    "edition": 2015,
+    "projets": 151,
+    "retards": 18,
+    "classement": 0.7230576441102757,
+    "trouves": 3.0
+   },
+   {
+    "edition": 2016,
+    "projets": 128,
+    "retards": 20,
+    "classement": 0.475462962962963,
+    "trouves": 2.0
+   },
+   {
+    "edition": 2017,
+    "projets": 122,
+    "retards": 14,
+    "classement": 0.6011904761904762,
+    "trouves": 2.0
+   },
+   {
+    "edition": 2018,
+    "projets": 118,
+    "retards": 13,
+    "classement": 0.7355311355311356,
+    "trouves": 3.0
+   },
+   {
+    "edition": 2019,
+    "projets": 115,
+    "retards": 16,
+    "classement": 0.5950126262626263,
+    "trouves": 2.0
+   },
+   {
+    "edition": 2021,
+    "projets": 164,
+    "retards": 29,
+    "classement": 0.6462324393358876,
+    "trouves": 4.0
+   }
+  ],
+  "M0 + temps": [
+   {
+    "edition": 2015,
+    "projets": 151,
+    "retards": 18,
+    "classement": 0.7531328320802005,
+    "trouves": 4.0
+   },
+   {
+    "edition": 2016,
+    "projets": 128,
+    "retards": 20,
+    "classement": 0.4828703703703704,
+    "trouves": 2.0
+   },
+   {
+    "edition": 2017,
+    "projets": 122,
+    "retards": 14,
+    "classement": 0.6018518518518519,
+    "trouves": 2.0
+   },
+   {
+    "edition": 2018,
+    "projets": 118,
+    "retards": 13,
+    "classement": 0.7238095238095238,
+    "trouves": 3.0
+   },
+   {
+    "edition": 2019,
+    "projets": 115,
+    "retards": 16,
+    "classement": 0.5744949494949495,
+    "trouves": 4.0
+   },
+   {
+    "edition": 2021,
+    "projets": 164,
+    "retards": 29,
+    "classement": 0.6901660280970626,
+    "trouves": 5.0
+   }
+  ],
+  "M0 + trajectoire": [
+   {
+    "edition": 2015,
+    "projets": 151,
+    "retards": 18,
+    "classement": 0.7598162071846283,
+    "trouves": 5.0
+   },
+   {
+    "edition": 2016,
+    "projets": 128,
+    "retards": 20,
+    "classement": 0.45555555555555555,
+    "trouves": 1.0
+   },
+   {
+    "edition": 2017,
+    "projets": 122,
+    "retards": 14,
+    "classement": 0.6140873015873016,
+    "trouves": 3.0
+   },
+   {
+    "edition": 2018,
+    "projets": 118,
+    "retards": 13,
+    "classement": 0.7435897435897436,
+    "trouves": 3.0
+   },
+   {
+    "edition": 2019,
+    "projets": 115,
+    "retards": 16,
+    "classement": 0.6231060606060606,
+    "trouves": 4.0
+   },
+   {
+    "edition": 2021,
+    "projets": 164,
+    "retards": 29,
+    "classement": 0.6607918263090677,
+    "trouves": 3.5
+   }
+  ],
+  "M0 + tout": [
+   {
+    "edition": 2015,
+    "projets": 151,
+    "retards": 18,
+    "classement": 0.6687552213868003,
+    "trouves": 2.0
+   },
+   {
+    "edition": 2016,
+    "projets": 128,
+    "retards": 20,
+    "classement": 0.44351851851851853,
+    "trouves": 0.0
+   },
+   {
+    "edition": 2017,
+    "projets": 122,
+    "retards": 14,
+    "classement": 0.6038359788359788,
+    "trouves": 0.0
+   },
+   {
+    "edition": 2018,
+    "projets": 118,
+    "retards": 13,
+    "classement": 0.6666666666666666,
+    "trouves": 3.0
+   },
+   {
+    "edition": 2019,
+    "projets": 115,
+    "retards": 16,
+    "classement": 0.6294191919191919,
+    "trouves": 2.0
+   },
+   {
+    "edition": 2021,
+    "projets": 164,
+    "retards": 29,
+    "classement": 0.6462324393358876,
+    "trouves": 4.0
+   }
+  ]
+ }
+}
