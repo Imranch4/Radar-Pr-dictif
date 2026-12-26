@@ -126,3 +126,26 @@ Un signal trouvé par l'IA, avec sa preuve.
 | `edition` | Édition | clé vers dim_edition | Fichiers officiels |
 | `signal` | Type de signal | clé vers dim_signal | IA |
 | `citation` | Phrase copiée mot pour mot du commentaire | texte anglais | Fichiers officiels, règle R19 |
+
+## `fait_prevision`
+
+Le radar : ce qu'on pouvait prévoir pour un projet, avec les seules éditions déjà parues.
+
+| Colonne | Sens | Unité ou valeurs | Origine |
+|---|---|---|---|
+| `projet_id` | Projet | clé vers dim_projet | Règle R10 |
+| `edition` | Édition d'où part la prévision | clé vers dim_edition | Fichiers officiels |
+| `methode` | Version du radar | texte | docs/09_radar.md |
+| `rang` | Place dans la liste de l'édition | 1 = risque le plus haut | Calcul |
+| `risque` | Risque estimé d'un retard d'au moins 6 mois dans le rapport suivant | 0 à 1 | Calcul |
+| `categorie_connue` | Catégorie connue au moment de la prévision | 4 catégories, ou inconnue | Règle R15 |
+| `passe` | Retards importants déjà vus pour ce projet | déjà en retard ; jamais en retard ; pas d'historique | Calcul |
+| `niveau_groupe` | Niveau du groupe de comparaison | 1 = catégorie et temps restant ; 2 = temps restant ; 3 = tous | Règle R14 |
+| `cas_compares` | Nombre de cas passés dans le groupe | au moins 30 | Règle R14 |
+| `cas_en_retard` | Cas du groupe avec un retard important confirmé | nombre | Calcul |
+| `mois_bas` | Bas de la fourchette à 80 % | mois de décalage | 10e centile du groupe |
+| `mois_milieu` | Décalage du milieu | mois de décalage | Médiane du groupe |
+| `mois_haut` | Haut de la fourchette à 80 % | mois de décalage | 90e centile du groupe |
+| `date_promise` | Date de fin promise dans l'édition | date | Fichiers officiels |
+| `date_basse` | Date de fin, bas de la fourchette | date | Calcul |
+| `date_haute` | Date de fin, haut de la fourchette | date | Calcul |

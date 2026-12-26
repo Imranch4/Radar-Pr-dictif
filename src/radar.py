@@ -14,6 +14,7 @@ FACTEURS = {              # les versions à comparer, de la plus simple à la pl
     "V3 + passé et note": ("passe", "note"),
     "V4 + passé, note et budget": ("passe", "note", "budget"),
 }
+RETENUE = "V3 + passé et note"  # choisie sur 2018, 2019 et 2021 : voir docs/09_radar.md
 NIVEAUX = {1: ("categorie", "tranche"), 2: ("tranche",), 3: ()}
 ORDRE_NOTES = {"rouge": 1, "ambre/rouge": 2, "ambre": 3, "ambre/vert": 4, "vert": 5, "sans note": 6}
 

@@ -1,0 +1,181 @@
+{
+ "retenue": "V3 + passé et note",
+ "mesures": {
+  "V1 groupes": {
+   "classement_moyen": 0.588748884151183,
+   "editions": [
+    {
+     "edition": 2018,
+     "projets": 118,
+     "retards": 13,
+     "classement": 0.6505494505494506,
+     "trouves_sur_10": 1.1290322580645162,
+     "hasard_sur_10": 1.1016949152542372,
+     "note_sur_10": 3.3243243243243246,
+     "note_classement": 0.73003663003663,
+     "risque_moyen": 0.1338124608683422,
+     "dans_fourchette": 78,
+     "avec_date": 96
+    },
+    {
+     "edition": 2019,
+     "projets": 115,
+     "retards": 16,
+     "classement": 0.5454545454545454,
+     "trouves_sur_10": 2.2222222222222223,
+     "hasard_sur_10": 1.391304347826087,
+     "note_sur_10": 1.7027027027027026,
+     "note_classement": 0.610479797979798,
+     "risque_moyen": 0.16688993506964503,
+     "dans_fourchette": 71,
+     "avec_date": 86
+    },
+    {
+     "edition": 2021,
+     "projets": 164,
+     "retards": 29,
+     "classement": 0.570242656449553,
+     "trouves_sur_10": 3.5,
+     "hasard_sur_10": 1.7682926829268293,
+     "note_sur_10": 3.0,
+     "note_classement": 0.6601532567049808,
+     "risque_moyen": 0.14488343903734008,
+     "dans_fourchette": 119,
+     "avec_date": 143
+    }
+   ]
+  },
+  "V2 + passé du projet": {
+   "classement_moyen": 0.5849758532229797,
+   "editions": [
+    {
+     "edition": 2018,
+     "projets": 118,
+     "retards": 13,
+     "classement": 0.6428571428571429,
+     "trouves_sur_10": 1.3636363636363635,
+     "hasard_sur_10": 1.1016949152542372,
+     "note_sur_10": 3.3243243243243246,
+     "note_classement": 0.73003663003663,
+     "risque_moyen": 0.13817466325157313,
+     "dans_fourchette": 78,
+     "avec_date": 96
+    },
+    {
+     "edition": 2019,
+     "projets": 115,
+     "retards": 16,
+     "classement": 0.5498737373737373,
+     "trouves_sur_10": 2.333333333333333,
+     "hasard_sur_10": 1.391304347826087,
+     "note_sur_10": 1.7027027027027026,
+     "note_classement": 0.610479797979798,
+     "risque_moyen": 0.16906054554816888,
+     "dans_fourchette": 71,
+     "avec_date": 86
+    },
+    {
+     "edition": 2021,
+     "projets": 164,
+     "retards": 29,
+     "classement": 0.5621966794380587,
+     "trouves_sur_10": 4.0,
+     "hasard_sur_10": 1.7682926829268293,
+     "note_sur_10": 3.0,
+     "note_classement": 0.6601532567049808,
+     "risque_moyen": 0.14296178280382968,
+     "dans_fourchette": 119,
+     "avec_date": 143
+    }
+   ]
+  },
+  "V3 + passé et note": {
+   "classement_moyen": 0.6827650159546712,
+   "editions": [
+    {
+     "edition": 2018,
+     "projets": 118,
+     "retards": 13,
+     "classement": 0.7816849816849817,
+     "trouves_sur_10": 3.6666666666666665,
+     "hasard_sur_10": 1.1016949152542372,
+     "note_sur_10": 3.3243243243243246,
+     "note_classement": 0.73003663003663,
+     "risque_moyen": 0.15233118891338446,
+     "dans_fourchette": 78,
+     "avec_date": 96
+    },
+    {
+     "edition": 2019,
+     "projets": 115,
+     "retards": 16,
+     "classement": 0.5827020202020202,
+     "trouves_sur_10": 3.0,
+     "hasard_sur_10": 1.391304347826087,
+     "note_sur_10": 1.7027027027027026,
+     "note_classement": 0.610479797979798,
+     "risque_moyen": 0.17875119429654898,
+     "dans_fourchette": 71,
+     "avec_date": 86
+    },
+    {
+     "edition": 2021,
+     "projets": 164,
+     "retards": 29,
+     "classement": 0.6839080459770115,
+     "trouves_sur_10": 4.0,
+     "hasard_sur_10": 1.7682926829268293,
+     "note_sur_10": 3.0,
+     "note_classement": 0.6601532567049808,
+     "risque_moyen": 0.1461065681316899,
+     "dans_fourchette": 119,
+     "avec_date": 143
+    }
+   ]
+  },
+  "V4 + passé, note et budget": {
+   "classement_moyen": 0.6661428317319121,
+   "editions": [
+    {
+     "edition": 2018,
+     "projets": 118,
+     "retards": 13,
+     "classement": 0.7608058608058608,
+     "trouves_sur_10": 3.0,
+     "hasard_sur_10": 1.1016949152542372,
+     "note_sur_10": 3.3243243243243246,
+     "note_classement": 0.73003663003663,
+     "risque_moyen": 0.1552875417700879,
+     "dans_fourchette": 78,
+     "avec_date": 96
+    },
+    {
+     "edition": 2019,
+     "projets": 115,
+     "retards": 16,
+     "classement": 0.5546085858585859,
+     "trouves_sur_10": 2.0,
+     "hasard_sur_10": 1.391304347826087,
+     "note_sur_10": 1.7027027027027026,
+     "note_classement": 0.610479797979798,
+     "risque_moyen": 0.1815525045621007,
+     "dans_fourchette": 71,
+     "avec_date": 86
+    },
+    {
+     "edition": 2021,
+     "projets": 164,
+     "retards": 29,
+     "classement": 0.6830140485312899,
+     "trouves_sur_10": 4.0,
+     "hasard_sur_10": 1.7682926829268293,
+     "note_sur_10": 3.0,
+     "note_classement": 0.6601532567049808,
+     "risque_moyen": 0.14439688421551408,
+     "dans_fourchette": 119,
+     "avec_date": 143
+    }
+   ]
+  }
+ }
+}
