@@ -7,3 +7,19 @@
 - Pour chaque phrase citée, la personne dit si elle correspond bien au signal. Pour chaque commentaire, elle dit si l'IA a oublié un signe d'alerte.
 - **Seuil : si moins de 80 % des phrases relues sont jugées justes, les signaux n'entrent pas dans le calcul du radar.** Ils restent affichés comme aide à la lecture.
 - La relecture se fait sans montrer si le projet a glissé ensuite.
+
+## Comment ça marche
+
+1. `python src/classer_signaux.py --preparer` copie les commentaires de Gold sur le PC : 2 080 fiches sur 2 134 en ont un.
+2. L'IA (Groq, `gpt-oss-120b`) les lit par lots. Le nom du projet et l'année ne sont pas ajoutés au texte envoyé, mais un commentaire peut les citer lui-même.
+3. Le programme cherche chaque citation dans le texte d'origine. Seuls les espaces, les guillemets et les tirets peuvent changer de forme. Une citation introuvable est rejetée et comptée.
+4. `python outils/relire_signaux.py` ouvre la page de relecture ; `--bilan` calcule le taux d'accord.
+5. `python src/executer.py --sans-depot --depuis 05_signaux` range le tout dans `dim_signal`, `fait_lecture` et `fait_signal`, après une deuxième vérification des citations.
+
+Une citation exacte prouve que la phrase existe. Elle ne prouve pas que l'IA l'a bien comprise : c'est le rôle de la relecture.
+
+## Limites
+
+- La personne voit la réponse de l'IA avant de juger. Elle peut être influencée.
+- Les textes sont en anglais ; la page peut être traduite par le navigateur, et une traduction peut se tromper.
+- Le quota gratuit de Groq est de 100 requêtes et 200 000 jetons par jour. La lecture complète prend plusieurs jours.

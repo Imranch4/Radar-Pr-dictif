@@ -91,3 +91,38 @@ Un projet dans une édition : ce qui était promis cette année-là.
 | `base_prix` | Base de prix écrite dans le fichier | prix réels 2024/25 ; non précisée | Règle R9 |
 | `commentaire_note` | Commentaire du ministère sur la note, noms des responsables masqués | texte anglais | Fichiers officiels |
 | `commentaire_planning` | Commentaire du ministère sur le planning, noms des responsables masqués | texte anglais | Fichiers officiels |
+
+## `dim_signal`
+
+Une ligne par type de signal.
+
+| Colonne | Sens | Unité ou valeurs | Origine |
+|---|---|---|---|
+| `signal` | Type de signal, clé | 6 types | Liste écrite avant les résultats |
+| `libelle` | Nom affiché | texte | Ajouté à la main |
+| `faible` | Faux pour un retard déjà annoncé, qui n'est plus un signal faible | vrai ou faux | Ajouté à la main |
+| `ordre` | Ordre d'affichage | nombre | Ajouté à la main |
+
+## `fait_lecture`
+
+Un commentaire lu par l'IA : un projet dans une édition.
+
+| Colonne | Sens | Unité ou valeurs | Origine |
+|---|---|---|---|
+| `projet_id` | Projet | clé vers dim_projet | Règle R10 |
+| `edition` | Édition | clé vers dim_edition | Fichiers officiels |
+| `ton` | Ton général du commentaire | rassurant ; prudent ; inquiet ; vide | IA |
+| `signaux_faibles` | Nombre de signaux faibles gardés | 0 à 3 | IA, règle R19 |
+| `retard_annonce` | Vrai si le commentaire dit que la date a déjà reculé | vrai ou faux | IA, règle R19 |
+| `modele` | Modèle d'IA utilisé | texte | Groq |
+
+## `fait_signal`
+
+Un signal trouvé par l'IA, avec sa preuve.
+
+| Colonne | Sens | Unité ou valeurs | Origine |
+|---|---|---|---|
+| `projet_id` | Projet | clé vers dim_projet | Règle R10 |
+| `edition` | Édition | clé vers dim_edition | Fichiers officiels |
+| `signal` | Type de signal | clé vers dim_signal | IA |
+| `citation` | Phrase copiée mot pour mot du commentaire | texte anglais | Fichiers officiels, règle R19 |

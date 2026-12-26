@@ -22,6 +22,8 @@ FAIBLES = [s for s in SIGNAUX if s != "retard_annonce"]
 TONS = ("rassurant", "prudent", "inquiet")
 SIGNAUX_MAX = 3
 MOTS_MIN = 3
+AVIS = ("juste", "faux", "doute")
+SEUIL = 0.80  # sous ce taux d'accord, les signaux n'entrent pas dans le calcul du radar
 
 CONSIGNE = f"""You read official comments written by UK government departments about major projects.
 For each numbered comment, find warning signs about the SCHEDULE and quote them.
@@ -74,3 +76,14 @@ def verifier(reponse: dict, textes: list[str]) -> tuple[list[dict], list[dict]]:
                 gardes.append({"type": type_, "citation": citation})
         fiches.append({"ton": f.get("ton") if f.get("ton") in TONS else None, "signaux": gardes})
     return fiches, rejets
+
+
+def bilan(relus: dict) -> dict:
+    """« Je ne sais pas » n'est compté ni juste ni faux, mais il est publié."""
+    complets = [r for r in relus.values() if r["oubli"] and all(r["avis"])]
+    avis = [a for r in complets for a in r["avis"]]
+    tranches = avis.count("juste") + avis.count("faux")
+    taux = avis.count("juste") / tranches if tranches else None
+    return {"commentaires_relus": len(complets), "phrases_relues": len(avis), **{a: avis.count(a) for a in AVIS},
+            "taux_accord": taux, "commentaires_avec_oubli": sum(r["oubli"] == "oui" for r in complets),
+            "seuil_atteint": None if taux is None or len(complets) < 80 else taux >= SEUIL}

@@ -13,6 +13,7 @@ import argparse
 import json
 import os
 import random
+import re
 import time
 from collections import Counter
 from datetime import datetime
@@ -108,12 +109,17 @@ def demander(textes: list[str]) -> tuple[dict, int]:
     raise SystemExit("Groq ne répond pas.")
 
 
+def sans_titres(texte: str) -> str:
+    """Enlève les titres ajoutés par --preparer : une citation ne doit contenir que des mots du ministère."""
+    return re.sub(r"(?m)^(Schedule|Confidence): ", "", texte)
+
+
 def lire_lot(lot: list[dict]) -> None:
     """Lit un lot ; s'il échoue deux fois, le coupe en deux."""
     for _ in range(2):
         try:
             reponse, jetons = demander([f["texte"] for f in lot])
-            fiches, rejets = verifier(reponse, [f["texte"] for f in lot])
+            fiches, rejets = verifier(reponse, [sans_titres(f["texte"]) for f in lot])
             break
         except (ValueError, KeyError) as erreur:
             print("  lot refusé :", str(erreur)[:80], flush=True)

@@ -1,6 +1,6 @@
 import pytest
 
-from signaux import verifier
+from signaux import bilan, verifier
 
 TEXTE = "The schedule remains  challenging, and the supplier’s contract is not signed."
 
@@ -34,3 +34,11 @@ def test_repetition_et_ton_inconnu():
 def test_une_fiche_oubliee_fait_refuser_le_lot():
     with pytest.raises(ValueError):
         verifier(reponse(), [TEXTE, TEXTE])
+
+
+def test_bilan_compte_le_doute_a_part_et_attend_les_80():
+    relus = {"a": {"avis": ["juste", "faux", "doute"], "oubli": "oui"}, "b": {"avis": ["juste", ""], "oubli": "non"}}
+    b = bilan(relus)
+    assert (b["commentaires_relus"], b["taux_accord"], b["doute"], b["commentaires_avec_oubli"]) == (1, 0.5, 1, 1)
+    assert b["seuil_atteint"] is None
+    assert bilan({str(n): {"avis": ["juste"], "oubli": "non"} for n in range(80)})["seuil_atteint"] is True
