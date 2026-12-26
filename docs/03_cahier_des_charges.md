@@ -45,7 +45,7 @@ Ces règles sont fixées **avant** de construire le radar. Toute modification ul
 
 ### Projets
 
-- **R10. Même projet d'une année à l'autre.** Dans l'ordre : identifiant officiel, puis nom identique, puis nom proche **validé à la main**. Deux identifiants officiels différents ne sont jamais fusionnés à cause d'un nom proche.
+- **R10. Même projet d'une année à l'autre.** Dans l'ordre : identifiant officiel, puis nom identique, puis nom proche **vérifié** (voir « Modifications »). Deux identifiants officiels différents ne sont jamais fusionnés à cause d'un nom proche.
 - **R11. Projet disparu.** Statut « sorti du portefeuille », jamais « terminé ».
 - **R12. Projet éligible au radar.** Il a une date de fin lisible, et cette date est après le relevé. Les autres sont listés à part, avec la raison.
 
@@ -113,3 +113,4 @@ Toutes datent du 26 décembre 2026 (étape 7), avant la construction du radar.
 - **R1 bis. Fichier rangé dans la mauvaise édition.** L'année budgétaire écrite dans le fichier doit correspondre à l'édition. Deux fichiers sont écartés : Environnement (Defra) sur la page 2014, qui contient les données de 2015, et Affaires étrangères (FCO) sur la page 2020, qui contient celles de 2019.
 - **R4 bis. Décalage de plus de 10 ans en une édition.** Certains projets, surtout militaires, passent d'une date de livraison à une date de retrait du service, ou l'inverse. Ce n'est pas un vrai retard. La règle R4 **ne change pas**, mais ces cas portent un drapeau, et les résultats seront publiés avec et sans eux.
 - **R10, précision.** Les identifiants `DOH_` et `DH_` suivis du même numéro désignent le même projet du ministère de la Santé. Le nom est comparé avec ses parenthèses : « BT LSP (South) » et « BT LSP (London) » sont deux projets.
+- **R10, relecture.** La règle prévoyait une validation à la main des noms proches. Les 85 couples ont finalement été examinés par un **assistant IA**, et non par une personne, à partir du nom, de la date de début et de la description, sans regarder les dates de fin. Un couple a été ajouté. Chaque décision et sa raison sont dans [noms_relus.csv](../donnees_reference/noms_relus.csv). Quand le périmètre change (une étude devient un chantier, un programme se sépare en deux), les projets restent séparés.

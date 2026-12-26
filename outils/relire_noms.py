@@ -12,7 +12,7 @@ from pathlib import Path
 
 DOSSIER = Path(__file__).resolve().parent.parent / "donnees_reference"
 COUPLES, SORTIE, PORT = DOSSIER / "noms_a_relire.json", DOSSIER / "noms_relus.csv", 8767
-COLONNES = ["edition_avant", "nom_avant", "edition_apres", "nom_apres", "meme_projet", "decide_le"]
+COLONNES = ["edition_avant", "nom_avant", "edition_apres", "nom_apres", "meme_projet", "raison", "decide_par", "decide_le"]
 
 PAGE = """<!doctype html><html lang="fr"><meta charset="utf-8"><title>Même projet ?</title><style>
 :root{color-scheme:light dark}body{font:17px/1.5 system-ui,sans-serif;margin:0;background:light-dark(#f5f6f8,#15181d);color:light-dark(#1c2430,#e6e9ee)}
@@ -68,7 +68,7 @@ def main() -> None:
             if d["r"] not in ("oui", "non", "doute"):
                 return self.send_error(400)
             c = couples[d["k"]]
-            reponses[cle(c)] = {**{k: c[k] for k in COLONNES[:4]}, "meme_projet": d["r"],
+            reponses[cle(c)] = {**{k: c[k] for k in COLONNES[:4]}, "meme_projet": d["r"], "raison": "", "decide_par": "une personne",
                                 "decide_le": datetime.now().isoformat(timespec="seconds")}
             with SORTIE.open("w", encoding="utf-8", newline="") as f:
                 e = csv.DictWriter(f, COLONNES)
