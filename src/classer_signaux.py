@@ -1,7 +1,8 @@
 """Étape 8 : fait lire les commentaires à Groq, par petits lots, avec reprise automatique.
 
     python src/classer_signaux.py --preparer      copie les commentaires de Databricks sur le PC
-    python src/classer_signaux.py --essai 2       lit 2 lots, puis s'arrête
+    python src/classer_signaux.py --tirer         tire au sort les 80 commentaires à relire (une seule fois)
+    python src/classer_signaux.py --relecture     lit seulement ces 80 commentaires
     python src/classer_signaux.py                 lit tout ; attend quand le quota est fini
     python src/classer_signaux.py --etat          où en est-on ?
 
@@ -11,6 +12,7 @@ tout de suite : on peut arrêter avec Ctrl+C et relancer.
 import argparse
 import json
 import os
+import random
 import time
 from collections import Counter
 from datetime import datetime
@@ -23,8 +25,10 @@ from signaux import CONSIGNE, verifier
 
 FICHES = RACINE / "data" / "interim" / "commentaires.json"
 SORTIE = RACINE / "data" / "interim" / "signaux.jsonl"
-CARACTERES_MAX = 8000  # par lot : la limite est de 8 000 jetons par minute, réponse comprise
-JETONS_REPONSE = 3500
+TIRAGE = RACINE / "donnees_reference" / "relecture_tirage.json"
+CARACTERES_MAX = 13000  # par lot : la limite est de 8 000 jetons par minute, réponse comprise
+JETONS_REPONSE = 3000
+PAR_EDITION, GRAINE = 10, 8  # 8 éditions x 10 = les 80 commentaires de la règle R20
 # Éditions de réglage et de test d'abord ; les autres servent à l'apprentissage.
 ORDRE = [2021, 2019, 2018, 2025, 2024, 2023, 2022, 2026, 2020, 2017, 2016, 2015, 2014, 2013]
 
@@ -43,6 +47,17 @@ def preparer() -> None:
     FICHES.write_text(json.dumps(fiches, ensure_ascii=False), encoding="utf-8")
     print(len(lignes), "fiches éligibles,", len(fiches), "avec un commentaire,",
           sum(len(f["texte"]) == CARACTERES_MAX for f in fiches), "coupées à", CARACTERES_MAX, "caractères")
+
+
+def tirer() -> None:
+    if TIRAGE.exists():
+        raise SystemExit("Le tirage existe déjà : on ne le refait pas.")
+    alea, fiches = random.Random(GRAINE), json.loads(FICHES.read_text(encoding="utf-8"))
+    choix = [(p, e) for e in sorted(ORDRE[:8]) for p in alea.sample(sorted(f["projet_id"] for f in fiches if f["edition"] == e), PAR_EDITION)]
+    alea.shuffle(choix)  # l'ordre de relecture ne suit pas les années
+    TIRAGE.write_text(json.dumps({"graine": GRAINE, "tire_le": f"{datetime.now():%Y-%m-%dT%H:%M:%S}", "fiches": choix}, indent=1) + "\n",
+                      encoding="utf-8", newline="\n")
+    print(len(choix), "commentaires tirés au sort")
 
 
 def deja_lues() -> dict:
@@ -130,17 +145,24 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--preparer", action="store_true")
     parser.add_argument("--etat", action="store_true")
-    parser.add_argument("--essai", type=int, help="nombre de lots à lire avant de s'arrêter")
+    parser.add_argument("--tirer", action="store_true")
+    parser.add_argument("--relecture", action="store_true")
     args = parser.parse_args()
     load_dotenv(RACINE / ".env")
     if args.preparer:
         return preparer()
+    if args.tirer:
+        return tirer()
     if args.etat:
         return etat()
     lues = deja_lues()
     a_lire = [f for f in json.loads(FICHES.read_text(encoding="utf-8")) if (f["projet_id"], f["edition"]) not in lues]
-    a_lire.sort(key=lambda f: ORDRE.index(f["edition"]))
-    for numero, lot in enumerate(lots(a_lire)[:args.essai], 1):
+    if args.relecture:
+        rang = {tuple(c): n for n, c in enumerate(json.loads(TIRAGE.read_text(encoding="utf-8"))["fiches"])}
+        a_lire = sorted((f for f in a_lire if (f["projet_id"], f["edition"]) in rang), key=lambda f: rang[f["projet_id"], f["edition"]])
+    else:
+        a_lire.sort(key=lambda f: ORDRE.index(f["edition"]))
+    for numero, lot in enumerate(lots(a_lire), 1):
         lire_lot(lot)
         print(f"{datetime.now():%d/%m %H:%M} lot {numero} : {len(lot)} fiches", flush=True)
     etat()
