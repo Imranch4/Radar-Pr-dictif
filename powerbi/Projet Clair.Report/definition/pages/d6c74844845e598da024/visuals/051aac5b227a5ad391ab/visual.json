@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "051aac5b227a5ad391ab",
+  "position": {
+    "x": 778,
+    "y": 90,
+    "z": 5000,
+    "height": 124,
+    "width": 363,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Promesses"
+                    }
+                  },
+                  "Property": "Retards importants"
+                }
+              },
+              "queryRef": "Promesses.Retards importants",
+              "nativeQueryRef": "Retards importants"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

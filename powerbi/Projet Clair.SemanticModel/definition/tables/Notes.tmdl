@@ -1,0 +1,40 @@
+table Notes
+	lineageTag: 68487d0e-7ac8-5877-806b-b1242ca096e0
+
+	column note
+		dataType: string
+		isKey
+		lineageTag: 6bb966f0-b8d5-5b19-aa47-12ab9fca71ac
+		summarizeBy: none
+		sourceColumn: note
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ea5e494-f925-5cba-a59a-535452518304
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	column definition
+		dataType: string
+		lineageTag: bcd10335-eacc-580f-bb53-521c7c4b7283
+		summarizeBy: none
+		sourceColumn: definition
+
+		annotation SummarizationSetBy = User
+
+	partition note = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(Dossier & "\note.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "fbf23b6d075f52f7a077",
+  "position": {
+    "x": 24,
+    "y": 1008,
+    "z": 9000,
+    "height": 66,
+    "width": 1872,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Repérage automatique de la phrase « end-date remained the same » et de ses variantes : d'autres contradictions, écrites autrement, peuvent exister.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Source : rapports annuels GMPP, gov.uk (Open Government Licence v3.0). Projet personnel, sans lien avec Framatome.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

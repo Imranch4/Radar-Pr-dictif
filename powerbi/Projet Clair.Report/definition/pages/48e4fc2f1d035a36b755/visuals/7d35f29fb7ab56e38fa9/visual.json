@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "7d35f29fb7ab56e38fa9",
+  "position": {
+    "x": 24,
+    "y": 1008,
+    "z": 10000,
+    "height": 66,
+    "width": 1872,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Les règles et les cibles ont été écrites avant le test, lancé une seule fois. Le radar a été réglé sur 2018, 2019 et 2021 : leurs listes sont plutôt optimistes.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Source : rapports annuels GMPP, gov.uk (Open Government Licence v3.0). Projet personnel, sans lien avec Framatome.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

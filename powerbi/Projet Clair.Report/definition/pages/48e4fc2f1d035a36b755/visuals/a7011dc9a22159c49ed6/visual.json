@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "a7011dc9a22159c49ed6",
+  "position": {
+    "x": 1438,
+    "y": 90,
+    "z": 6000,
+    "height": 124,
+    "width": 458,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prévisions"
+                    }
+                  },
+                  "Property": "Fourchettes justes au test final"
+                }
+              },
+              "queryRef": "Prévisions.Fourchettes justes au test final",
+              "nativeQueryRef": "Fourchettes justes au test final"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

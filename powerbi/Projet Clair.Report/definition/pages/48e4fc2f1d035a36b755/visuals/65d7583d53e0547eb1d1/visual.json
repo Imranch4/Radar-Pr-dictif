@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "65d7583d53e0547eb1d1",
+  "position": {
+    "x": 967,
+    "y": 90,
+    "z": 5000,
+    "height": 124,
+    "width": 458,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Preuve"
+                    }
+                  },
+                  "Property": "Au hasard, sur 40"
+                }
+              },
+              "queryRef": "Preuve.Au hasard, sur 40",
+              "nativeQueryRef": "Au hasard, sur 40"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

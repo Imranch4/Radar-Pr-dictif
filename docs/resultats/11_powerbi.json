@@ -1,0 +1,111 @@
+{
+ "identiques": 15,
+ "total": 15,
+ "chiffres": [
+  {
+   "page": "Portefeuille",
+   "chiffre": "Projets suivis, 2026",
+   "sql": 189.0,
+   "power_bi": 189.0,
+   "identiques": true
+  },
+  {
+   "page": "Portefeuille",
+   "chiffre": "Projets comparés, 2026",
+   "sql": 138.0,
+   "power_bi": 138.0,
+   "identiques": true
+  },
+  {
+   "page": "Portefeuille",
+   "chiffre": "Retards importants, 2026",
+   "sql": 49.0,
+   "power_bi": 49.0,
+   "identiques": true
+  },
+  {
+   "page": "Portefeuille",
+   "chiffre": "Part en retard, 2019",
+   "sql": 0.14,
+   "power_bi": 0.14,
+   "identiques": true
+  },
+  {
+   "page": "Portefeuille",
+   "chiffre": "Retards graves, 2025",
+   "sql": 31.0,
+   "power_bi": 31.0,
+   "identiques": true
+  },
+  {
+   "page": "Portefeuille",
+   "chiffre": "Projets notés rouge, 2025",
+   "sql": 31.0,
+   "power_bi": 31.0,
+   "identiques": true
+  },
+  {
+   "page": "Portefeuille",
+   "chiffre": "Retards importants, Défense, 2026",
+   "sql": 12.0,
+   "power_bi": 12.0,
+   "identiques": true
+  },
+  {
+   "page": "Machine",
+   "chiffre": "Rapports lus, projet d'ouverture",
+   "sql": 14.0,
+   "power_bi": 14.0,
+   "identiques": true
+  },
+  {
+   "page": "Machine",
+   "chiffre": "Année de la dernière promesse",
+   "sql": 2030.0,
+   "power_bi": 2030.0,
+   "identiques": true
+  },
+  {
+   "page": "Machine",
+   "chiffre": "Recul total en années",
+   "sql": 9.916666666666666,
+   "power_bi": 9.916666666666666,
+   "identiques": true
+  },
+  {
+   "page": "Fiche",
+   "chiffre": "Risque estimé, projet d'ouverture",
+   "sql": 0.1992945639994231,
+   "power_bi": 0.1992945639994231,
+   "identiques": true
+  },
+  {
+   "page": "Fiche",
+   "chiffre": "Fourchettes justes au test final",
+   "sql": 0.7968253968253968,
+   "power_bi": 0.7968253968253968,
+   "identiques": true
+  },
+  {
+   "page": "Radar",
+   "chiffre": "Radar, sur 40 signalés",
+   "sql": 12.0,
+   "power_bi": 12.0,
+   "identiques": true
+  },
+  {
+   "page": "Radar",
+   "chiffre": "Au hasard, sur 40",
+   "sql": 8.94376469832612,
+   "power_bi": 8.94376469832612,
+   "identiques": true
+  },
+  {
+   "page": "À vérifier",
+   "chiffre": "Contradictions, 2026",
+   "sql": 12.0,
+   "power_bi": 12.0,
+   "identiques": true
+  }
+ ]
+}

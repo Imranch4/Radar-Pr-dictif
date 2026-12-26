@@ -1,0 +1,261 @@
+table Promesses
+	lineageTag: 1962db94-7aa7-5d9e-808f-e2611b1b8754
+
+	/// Projets présents dans le rapport choisi.
+	measure 'Projets suivis' = DISTINCTCOUNT ( Promesses[projet_id] )
+		formatString: #,0
+		lineageTag: fc90d329-de9f-552d-8470-fa7372d22ee9
+
+	/// Projets dont la date de fin est connue dans ce rapport et dans le précédent.
+	measure 'Projets comparés' = COUNT ( Promesses[retard_important] )
+		formatString: #,0
+		lineageTag: 95756db3-db7d-5ea9-94c4-f346a6f0bdc7
+
+	/// La date de fin a reculé d'au moins 6 mois depuis le rapport précédent (R4).
+	measure 'Retards importants' = SUM ( Promesses[retard_important] ) + 0
+		formatString: #,0
+		lineageTag: f2edd694-348f-5b0a-a163-d70c8902d304
+
+	/// La date de fin a reculé de plus de 12 mois (R5).
+	measure 'Retards graves' = SUM ( Promesses[retard_grave] ) + 0
+		formatString: #,0
+		lineageTag: bd9fb4d2-5151-50ac-be39-d47bf201aff8
+
+	/// Retards importants divisés par projets comparés, jamais par tous les projets.
+	measure 'Part en retard' = DIVIDE ( SUM ( Promesses[retard_important] ), [Projets comparés] )
+		formatString: 0 %;-0 %;0 %
+		lineageTag: 71904b5c-d671-5241-9f1a-6ff5f2f23df9
+
+	/// Rouge ne veut pas dire échec (R18).
+	measure 'Projets notés rouge' = CALCULATE ( [Projets suivis], KEEPFILTERS ( Notes[note] = "rouge" ) ) + 0
+		formatString: #,0
+		lineageTag: 674c4503-4e29-57dd-a4be-9c5f1ec942f6
+
+	/// Date de fin en années : 2027,5 = milieu de 2027. Un seul projet à la fois.
+	measure 'Fin promise' = IF ( HASONEVALUE ( Projets[projet_id] ), AVERAGE ( Promesses[fin_annee] ) )
+		formatString: 0.0
+		lineageTag: 0af76958-dabc-5efe-9d70-d49a16ca04c8
+
+	/// Première date de fin connue.
+	measure 'Première promesse' = IF ( HASONEVALUE ( Projets[projet_id] ), MIN ( Promesses[premiere_date_fin] ) )
+		formatString: mm/yyyy
+		lineageTag: ed0954b5-8689-5383-9173-be3bbc7a215d
+
+	/// Date de fin du rapport le plus récent.
+	measure 'Dernière promesse' = IF ( HASONEVALUE ( Projets[projet_id] ), LASTNONBLANKVALUE ( 'Éditions'[edition], MAX ( Promesses[date_fin] ) ) )
+		formatString: mm/yyyy
+		lineageTag: fe204ff0-3ca8-5faf-9ccd-1adae3954211
+
+	/// Entre la première et la dernière promesse.
+	measure 'Recul total en années' = IF ( HASONEVALUE ( Projets[projet_id] ), DIVIDE ( LASTNONBLANKVALUE ( 'Éditions'[edition], MAX ( Promesses[ecart_total_mois] ) ), 12 ) )
+		formatString: #,0.0
+		lineageTag: 2c54bbf7-d539-5860-b286-75e9006439b5
+
+	/// Nombre de rapports annuels où le projet apparaît.
+	measure 'Rapports lus' = COUNTROWS ( Promesses )
+		formatString: #,0
+		lineageTag: bccd0ee8-58d9-57a0-a4ca-09f1701eba4e
+
+	/// Le commentaire dit que la date de fin n'a pas changé, mais la date publiée a reculé d'au moins 6 mois.
+	measure Contradictions = CALCULATE ( COUNTROWS ( Promesses ), KEEPFILTERS ( Promesses[contradiction] = TRUE () ) ) + 0
+		formatString: #,0
+		lineageTag: 722c4cfb-47bb-54af-a1d7-6983b18253a0
+
+	/// Depuis 2013. Seuls les commentaires récents ont une phrase type facile à reconnaître.
+	measure 'Contradictions, tous rapports' = CALCULATE ( [Contradictions], REMOVEFILTERS () )
+		formatString: #,0
+		lineageTag: 41d93fae-9d1f-5dd6-8149-3a0619a3bc2f
+
+	/// Parmi les retards importants du rapport choisi.
+	measure 'Part des retards contredits' = DIVIDE ( [Contradictions], [Retards importants] )
+		formatString: 0 %;-0 %;0 %
+		lineageTag: 428914d8-c9e7-5324-91a1-a9b0d3071788
+
+	column projet_id
+		dataType: string
+		lineageTag: baf5ea91-00bf-5d74-8564-a7cdab3c39f7
+		summarizeBy: none
+		sourceColumn: projet_id
+
+		annotation SummarizationSetBy = User
+
+	column edition
+		dataType: int64
+		formatString: 0
+		lineageTag: 443aed5f-ec69-5e43-90b6-383de776acb0
+		summarizeBy: none
+		sourceColumn: edition
+
+		annotation SummarizationSetBy = User
+
+	column ministere
+		dataType: string
+		lineageTag: c717d60c-d480-5ede-bfc1-13e7ae6a3e1f
+		summarizeBy: none
+		sourceColumn: ministere
+
+		annotation SummarizationSetBy = User
+
+	column categorie
+		dataType: string
+		lineageTag: 28f7b91b-128e-550c-b3f4-2db61a0dbe5d
+		summarizeBy: none
+		sourceColumn: categorie
+
+		annotation SummarizationSetBy = User
+
+	column note
+		dataType: string
+		lineageTag: e1d2b73b-ea82-5e9b-b043-3593faaeee70
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = User
+
+	column date_fin
+		dataType: dateTime
+		formatString: mm/yyyy
+		lineageTag: 115f5ffb-4023-524d-81d7-50a5f940fd09
+		summarizeBy: none
+		sourceColumn: date_fin
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fin_annee
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 1037bb19-ff18-5863-81e9-a8bd5fd96222
+		summarizeBy: none
+		sourceColumn: fin_annee
+
+		annotation SummarizationSetBy = User
+
+	column ecart_mois
+		dataType: double
+		formatString: #,0.0
+		lineageTag: efc91722-0d32-5c0a-a92e-91e79cfbf7f5
+		summarizeBy: none
+		sourceColumn: ecart_mois
+
+		annotation SummarizationSetBy = User
+
+	column retard_important
+		dataType: int64
+		formatString: 0
+		lineageTag: 19c479ba-36f7-5a7c-9ed1-973ab5cbafb0
+		summarizeBy: none
+		sourceColumn: retard_important
+
+		annotation SummarizationSetBy = User
+
+	column retard_grave
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d151e35-6c82-5371-8cbf-005e39f4951c
+		summarizeBy: none
+		sourceColumn: retard_grave
+
+		annotation SummarizationSetBy = User
+
+	column premiere_date_fin
+		dataType: dateTime
+		formatString: mm/yyyy
+		lineageTag: 979b4ea0-4078-5946-93db-009daa4c5faa
+		summarizeBy: none
+		sourceColumn: premiere_date_fin
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ecart_total_mois
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 9a3da445-1730-5989-aca8-e0b79f977933
+		summarizeBy: none
+		sourceColumn: ecart_total_mois
+
+		annotation SummarizationSetBy = User
+
+	column definition_douteuse
+		dataType: boolean
+		lineageTag: 23b18d64-48cd-5cc9-8db6-455b85c64542
+		summarizeBy: none
+		sourceColumn: definition_douteuse
+
+		annotation SummarizationSetBy = User
+
+	column annees_restantes
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 57f3b4b3-1d6b-53f8-a925-be96aebaa709
+		summarizeBy: none
+		sourceColumn: annees_restantes
+
+		annotation SummarizationSetBy = User
+
+	column budget_annee_m
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b21d38e3-5503-5573-a705-cec3343fc33a
+		summarizeBy: none
+		sourceColumn: budget_annee_m
+
+		annotation SummarizationSetBy = User
+
+	column prevision_annee_m
+		dataType: double
+		formatString: #,0.0
+		lineageTag: de9afb5e-4873-5a59-bc8a-4cd38ac9a725
+		summarizeBy: none
+		sourceColumn: prevision_annee_m
+
+		annotation SummarizationSetBy = User
+
+	column commentaire_planning
+		dataType: string
+		lineageTag: 35f2945c-1b34-5010-ae57-21a69e7e0548
+		summarizeBy: none
+		sourceColumn: commentaire_planning
+
+		annotation SummarizationSetBy = User
+
+	column commentaire_note
+		dataType: string
+		lineageTag: 6f840d69-4a9d-5e4d-8bf8-443f51b580b2
+		summarizeBy: none
+		sourceColumn: commentaire_note
+
+		annotation SummarizationSetBy = User
+
+	column date_fin_precedente
+		dataType: dateTime
+		formatString: mm/yyyy
+		lineageTag: df4c1ca0-2fbb-5bb3-b1d4-dd0815cc0928
+		summarizeBy: none
+		sourceColumn: date_fin_precedente
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column contradiction
+		dataType: boolean
+		lineageTag: 043720c6-6a24-511a-adde-a7cfbfa3f8d1
+		summarizeBy: none
+		sourceColumn: contradiction
+
+		annotation SummarizationSetBy = User
+
+	partition promesse = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(Dossier & "\promesse.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

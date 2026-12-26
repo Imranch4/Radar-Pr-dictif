@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "2ffe07cfde325475b554",
+  "position": {
+    "x": 757,
+    "y": 90,
+    "z": 5000,
+    "height": 124,
+    "width": 353,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Promesses"
+                    }
+                  },
+                  "Property": "Contradictions, tous rapports"
+                }
+              },
+              "queryRef": "Promesses.Contradictions, tous rapports",
+              "nativeQueryRef": "Contradictions, tous rapports"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

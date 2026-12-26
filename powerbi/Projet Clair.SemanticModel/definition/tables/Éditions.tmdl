@@ -1,0 +1,34 @@
+table Éditions
+	lineageTag: e09b7752-9312-5a81-845d-efcb4a829b00
+
+	column edition
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 92379d30-b702-5af9-9236-6c6086224178
+		summarizeBy: none
+		sourceColumn: edition
+
+		annotation SummarizationSetBy = User
+
+	column date_releve
+		dataType: dateTime
+		formatString: mm/yyyy
+		lineageTag: 4247741d-f51a-5683-a395-5402e342a081
+		summarizeBy: none
+		sourceColumn: date_releve
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition edition = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(Dossier & "\edition.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

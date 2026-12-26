@@ -47,3 +47,7 @@ Au hasard, on trouverait 8,9 retards sur 40. L'écart radar - note est de -0,8, 
 **Conséquence pour le rapport Power BI :** l'historique des promesses et la fourchette passent au premier plan. La liste du radar est affichée avec son résultat réel, comme une aide au tri.
 
 Le radar ne sera plus réglé sur ces années : elles ont été vues.
+
+## Ajout après le test : des dates contestables en 2026
+
+En construisant le rapport Power BI, on a vu que 12 des 49 retards de 2026 sont contredits par le commentaire officiel (« la date n'a pas changé »). Trois des 6 retards trouvés par le radar en 2025 sont concernés : Protector, E7 Wedgetail et Land ISTAR. Le résultat publié suit la colonne officielle, comme prévu par les règles, et le test n'a pas été relancé. Détail : [11_power_bi.md](11_power_bi.md).

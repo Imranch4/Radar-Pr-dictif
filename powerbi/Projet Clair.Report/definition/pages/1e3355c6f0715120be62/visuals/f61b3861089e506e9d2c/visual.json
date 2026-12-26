@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "f61b3861089e506e9d2c",
+  "position": {
+    "x": 401,
+    "y": 90,
+    "z": 4000,
+    "height": 124,
+    "width": 363,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prévisions"
+                    }
+                  },
+                  "Property": "Fourchette de fin"
+                }
+              },
+              "queryRef": "Prévisions.Fourchette de fin",
+              "nativeQueryRef": "Fourchette de fin",
+              "displayName": "Fourchette à 80 %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

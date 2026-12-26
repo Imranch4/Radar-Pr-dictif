@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Projet Clair"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c63e55e3-9221-5c70-b435-7bab409d8560"
+  }
+}

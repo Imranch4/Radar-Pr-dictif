@@ -1,0 +1,69 @@
+table Preuve
+	lineageTag: eebd16a3-a62f-596d-bc10-ff4644c1d2e3
+
+	/// Vrais retards dans une liste de 10 projets par édition.
+	measure 'Retards trouvés' = SUM ( Preuve[retards_trouves] )
+		formatString: #,0.0
+		lineageTag: 839f5b62-7042-51d3-9dc0-b8ca9bc8ede8
+
+	/// Test final. Cible : 24.
+	measure 'Radar, sur 40 signalés' = CALCULATE ( [Retards trouvés], REMOVEFILTERS (), Preuve[methode] = "Radar" )
+		formatString: #,0.0
+		lineageTag: 1ac78051-1c98-5970-8630-96b59d93769d
+
+	/// Même règle que le radar ; égalités comptées en moyenne.
+	measure 'Note officielle, sur 40' = CALCULATE ( [Retards trouvés], REMOVEFILTERS (), Preuve[methode] = "Note officielle" )
+		formatString: #,0.0
+		lineageTag: c52d7a70-1f23-5c3e-827d-db9f74ec5b3f
+
+	/// Ce que donnerait un tirage au sort.
+	measure 'Au hasard, sur 40' = CALCULATE ( [Retards trouvés], REMOVEFILTERS (), Preuve[methode] = "Au hasard" )
+		formatString: #,0.0
+		lineageTag: 68a26487-7baf-54c3-989b-f206579a8253
+
+	column edition
+		dataType: int64
+		formatString: 0
+		lineageTag: d98e1e59-ae06-5ad2-b567-8f840e595f38
+		summarizeBy: none
+		sourceColumn: edition
+
+		annotation SummarizationSetBy = User
+
+	column methode
+		dataType: string
+		lineageTag: c85fd805-d78f-5bb2-a577-6d2f1baa28cf
+		summarizeBy: none
+		sourceColumn: methode
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 09971b45-58f7-5455-b2ca-923554a46cf9
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	column retards_trouves
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 00fc7c5f-fe2f-593b-b8d2-eaf277d01e66
+		summarizeBy: none
+		sourceColumn: retards_trouves
+
+		annotation SummarizationSetBy = User
+
+	partition preuve = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(Dossier & "\preuve.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

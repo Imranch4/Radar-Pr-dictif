@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "7e6f969976735f1e8124",
+  "position": {
+    "x": 24,
+    "y": 90,
+    "z": 3000,
+    "height": 124,
+    "width": 363,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Promesses"
+                    }
+                  },
+                  "Property": "Dernière promesse"
+                }
+              },
+              "queryRef": "Promesses.Dernière promesse",
+              "nativeQueryRef": "Dernière promesse"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

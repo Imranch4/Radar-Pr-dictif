@@ -1,0 +1,237 @@
+table Prévisions
+	lineageTag: 561a88ee-98d5-5e99-8c57-4d50fb593f61
+
+	/// Bas de la fourchette à 80 %.
+	measure 'Fin au plus tôt' = IF ( HASONEVALUE ( Projets[projet_id] ), AVERAGE ( 'Prévisions'[fin_basse_annee] ) )
+		formatString: 0.0
+		lineageTag: 992bb2b8-04c1-5509-ab17-841847cd8fea
+
+	/// Haut de la fourchette à 80 %.
+	measure 'Fin au plus tard' = IF ( HASONEVALUE ( Projets[projet_id] ), AVERAGE ( 'Prévisions'[fin_haute_annee] ) )
+		formatString: 0.0
+		lineageTag: 8e1d9cd0-362b-5e2a-abe2-64d2b167ba84
+
+	/// Risque d'un retard d'au moins 6 mois dans le rapport suivant.
+	measure 'Risque estimé' = IF ( HASONEVALUE ( Projets[projet_id] ), LASTNONBLANKVALUE ( 'Éditions'[edition], MAX ( 'Prévisions'[risque] ) ) )
+		formatString: 0 %;-0 %;0 %
+		lineageTag: abf5fa3a-3fe5-5052-bdff-7f3c8b6ef819
+
+	/// Fourchette à 80 % calculée sur les projets semblables.
+	measure 'Fourchette de fin' = IF ( HASONEVALUE ( Projets[projet_id] ), LASTNONBLANKVALUE ( 'Éditions'[edition], IF ( COUNTROWS ( 'Prévisions' ) > 0, FORMAT ( MAX ( 'Prévisions'[date_basse] ), "mm/yyyy" ) & " à " & FORMAT ( MAX ( 'Prévisions'[date_haute] ), "mm/yyyy" ) ) ) )
+		lineageTag: 48b4f3da-2d8b-5e1f-8550-02f7c1687a19
+
+	/// Cas passés du même groupe qui ont eu un retard important.
+	measure 'Cas semblables' = IF ( HASONEVALUE ( Projets[projet_id] ), LASTNONBLANKVALUE ( 'Éditions'[edition], MAX ( 'Prévisions'[cas_semblables] ) ) )
+		lineageTag: c7f3ed5f-30a8-531d-9dd5-aefd61b1e205
+
+	/// Éditions 2022 à 2025. Cible : de 70 à 90 %.
+	measure 'Fourchettes justes au test final' = CALCULATE ( DIVIDE ( SUM ( 'Prévisions'[dans_la_fourchette] ), COUNT ( 'Prévisions'[dans_la_fourchette] ) ), REMOVEFILTERS (), 'Prévisions'[edition] >= 2022, 'Prévisions'[edition] <= 2025 )
+		formatString: 0 %;-0 %;0 %
+		lineageTag: 84950096-de3c-5219-b172-bbe639cc2ddb
+
+	column projet_id
+		dataType: string
+		lineageTag: be1ca0e2-d173-571e-af81-7ba194356785
+		summarizeBy: none
+		sourceColumn: projet_id
+
+		annotation SummarizationSetBy = User
+
+	column edition
+		dataType: int64
+		formatString: 0
+		lineageTag: a40b8bb0-5604-57f7-85dc-12ed6921cca5
+		summarizeBy: none
+		sourceColumn: edition
+
+		annotation SummarizationSetBy = User
+
+	column ministere
+		dataType: string
+		lineageTag: 1a00960c-3526-55b7-914b-1aae8bba7a82
+		summarizeBy: none
+		sourceColumn: ministere
+
+		annotation SummarizationSetBy = User
+
+	column categorie
+		dataType: string
+		lineageTag: 0adfaa3d-1c18-5ec5-bb39-684d5c850c0f
+		summarizeBy: none
+		sourceColumn: categorie
+
+		annotation SummarizationSetBy = User
+
+	column note
+		dataType: string
+		lineageTag: 0b96123f-914d-54f5-b6e7-4a4a5ceff9ec
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = User
+
+	column rang
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c40a3bf-c6b0-5510-bf3b-7110b500336d
+		summarizeBy: none
+		sourceColumn: rang
+
+		annotation SummarizationSetBy = User
+
+	column dans_la_liste
+		dataType: boolean
+		lineageTag: 582e653a-4b28-5ac8-b7d9-36d53eebbcc6
+		summarizeBy: none
+		sourceColumn: dans_la_liste
+
+		annotation SummarizationSetBy = User
+
+	column risque
+		dataType: double
+		formatString: 0 %;-0 %;0 %
+		lineageTag: f3e031f3-f4a9-578c-aee7-a19e44e55b9c
+		summarizeBy: none
+		sourceColumn: risque
+
+		annotation SummarizationSetBy = User
+
+	column cas_compares
+		dataType: int64
+		formatString: 0
+		lineageTag: c8c0f377-a102-5351-84a8-e7d40a50607d
+		summarizeBy: none
+		sourceColumn: cas_compares
+
+		annotation SummarizationSetBy = User
+
+	column cas_en_retard
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ca81463-b01b-5bc8-82d1-994d6a449210
+		summarizeBy: none
+		sourceColumn: cas_en_retard
+
+		annotation SummarizationSetBy = User
+
+	column cas_semblables
+		dataType: string
+		lineageTag: 69baec75-8354-5ce0-8897-ef0d15affe14
+		summarizeBy: none
+		sourceColumn: cas_semblables
+
+		annotation SummarizationSetBy = User
+
+	column passe
+		dataType: string
+		lineageTag: 1d30b265-9bdc-5eb8-9217-b461e42add99
+		summarizeBy: none
+		sourceColumn: passe
+
+		annotation SummarizationSetBy = User
+
+	column mois_bas
+		dataType: double
+		formatString: #,0.0
+		lineageTag: d0621378-ea63-5916-a0da-5896539a4a20
+		summarizeBy: none
+		sourceColumn: mois_bas
+
+		annotation SummarizationSetBy = User
+
+	column mois_haut
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 8664b69f-348d-5f8f-809c-aadd20fe0464
+		summarizeBy: none
+		sourceColumn: mois_haut
+
+		annotation SummarizationSetBy = User
+
+	column date_promise
+		dataType: dateTime
+		formatString: mm/yyyy
+		lineageTag: 51966f90-3ab9-5f8f-a755-31696b9ce323
+		summarizeBy: none
+		sourceColumn: date_promise
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_basse
+		dataType: dateTime
+		formatString: mm/yyyy
+		lineageTag: 48e3360e-398a-5e67-a044-683e0c2fd01c
+		summarizeBy: none
+		sourceColumn: date_basse
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_haute
+		dataType: dateTime
+		formatString: mm/yyyy
+		lineageTag: f55a5249-c6cc-5d9e-9a1f-2abd8b73859a
+		summarizeBy: none
+		sourceColumn: date_haute
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fin_basse_annee
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 89de3bd4-6a46-5bf3-96f4-c96b727b5248
+		summarizeBy: none
+		sourceColumn: fin_basse_annee
+
+		annotation SummarizationSetBy = User
+
+	column fin_haute_annee
+		dataType: double
+		formatString: #,0.0
+		lineageTag: cd8f308e-7153-5bf6-b03e-37f8c4ff6bf0
+		summarizeBy: none
+		sourceColumn: fin_haute_annee
+
+		annotation SummarizationSetBy = User
+
+	column issue
+		dataType: string
+		lineageTag: 7d57dd54-6f18-5026-aa4d-a8fc29342c4d
+		summarizeBy: none
+		sourceColumn: issue
+
+		annotation SummarizationSetBy = User
+
+	column ecart_reel_mois
+		dataType: double
+		formatString: #,0.0
+		lineageTag: a0e393d1-f169-58db-8d79-53d41e43da2a
+		summarizeBy: none
+		sourceColumn: ecart_reel_mois
+
+		annotation SummarizationSetBy = User
+
+	column dans_la_fourchette
+		dataType: int64
+		formatString: 0
+		lineageTag: 821a6586-763b-5888-ac9c-a315b509eb0c
+		summarizeBy: none
+		sourceColumn: dans_la_fourchette
+
+		annotation SummarizationSetBy = User
+
+	partition prevision = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(Dossier & "\prevision.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

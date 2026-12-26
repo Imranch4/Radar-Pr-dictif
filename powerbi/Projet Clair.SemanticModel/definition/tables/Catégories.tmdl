@@ -1,0 +1,32 @@
+table Catégories
+	lineageTag: b9400f10-f46a-5e24-8ee5-3a84e1143faa
+
+	column categorie
+		dataType: string
+		isKey
+		lineageTag: f2c807b5-e278-5a76-a183-ded9b140d11e
+		summarizeBy: none
+		sourceColumn: categorie
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d2697f5-375e-5ae5-8182-1ffb794b6418
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	partition categorie = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(Dossier & "\categorie.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

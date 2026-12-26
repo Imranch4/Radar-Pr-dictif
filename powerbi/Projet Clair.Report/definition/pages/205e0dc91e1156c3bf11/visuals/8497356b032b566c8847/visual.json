@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "8497356b032b566c8847",
+  "position": {
+    "x": 1140,
+    "y": 96,
+    "z": 7000,
+    "height": 382,
+    "width": 756,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Pourquoi cette page",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Dans le même fichier officiel, une colonne donne la date de fin et un commentaire l'explique.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Ici, le commentaire dit que la date n'a pas changé, alors que la colonne montre un recul d'au moins 6 mois depuis le rapport précédent.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• On ne peut pas savoir lequel des deux est juste : commentaire pas mis à jour, ou date mal saisie ? C'est une question à poser au chef de projet.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Aucune prédiction ici, et aucune IA : une comparaison de textes et de dates.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

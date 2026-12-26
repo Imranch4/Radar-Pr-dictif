@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Projet Clair"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e7b19ff4-f7fe-5d4a-a348-38b0c36c1e3c"
+  }
+}
