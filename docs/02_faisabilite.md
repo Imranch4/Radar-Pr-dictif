@@ -63,6 +63,10 @@ Dix projets tirés au hasard donneraient en moyenne 2 à 3 retards importants, e
 
 L'édition 2026 est en prix réels 2024/25. Le rapport officiel précise que les montants des années précédentes **ne sont pas directement comparables**. Avant 2026, la base de prix n'est pas indiquée dans les en-têtes, et les commentaires citent des bases différentes. La version 1 se concentre donc sur les retards.
 
+## Correction du 26 décembre 2026 (étape 7)
+
+Le fichier de l'Environnement (Defra) publié sur la page 2014 contient les données de 2015. Les chiffres ci-dessus l'ont compté à tort en 2014, soit 3 projets. Les chiffres de référence sont désormais ceux de l'[étape 7](07_gold.md).
+
 ## Les limites
 
 - **Les projets disparus.** 553 projets sur 2 307 ne sont pas retrouvés au rapport suivant : terminés, annulés, fusionnés, renommés ou sortis du périmètre. On ignore s'ils ont glissé, et le taux de 22,7 % ne porte que sur les projets retrouvés avec deux dates lisibles.

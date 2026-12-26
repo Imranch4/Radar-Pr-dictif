@@ -1,0 +1,93 @@
+# Dictionnaire des données (couche Gold)
+
+Fichier créé par `python src/dictionnaire.py`. Les règles R1 à R21 sont dans le [cahier des charges](03_cahier_des_charges.md).
+
+## `dim_edition`
+
+Une ligne par rapport annuel.
+
+| Colonne | Sens | Unité ou valeurs | Origine |
+|---|---|---|---|
+| `edition` | Année de l'édition, clé | 2013 à 2026 | Page gov.uk |
+| `date_releve` | Date à laquelle les ministères ont déclaré les données | date | Règle R1 |
+| `mois_depuis_precedente` | Temps écoulé depuis le relevé précédent | mois ; 18 pour 2021, vide pour 2013 | Calcul |
+| `passage_exclu` | Vrai si l'écart avec l'édition précédente n'est pas de 12 mois | vrai ou faux | Règle R6 |
+
+## `dim_projet`
+
+Une ligne par projet suivi.
+
+| Colonne | Sens | Unité ou valeurs | Origine |
+|---|---|---|---|
+| `projet_id` | Identifiant stable, clé | identifiant officiel ; sinon SANS-ID_nom_édition | Règle R10 |
+| `nom` | Nom le plus récent | texte | Fichiers officiels |
+| `premiere_edition` | Premier rapport où le projet apparaît | année | Calcul |
+| `derniere_edition` | Dernier rapport où le projet apparaît | année | Calcul |
+| `nb_editions` | Nombre de rapports contenant le projet | nombre | Calcul |
+| `statut` | Présence dans la dernière édition | présent ; sorti du portefeuille (ne veut pas dire terminé) | Règle R11 |
+
+## `dim_ministere`
+
+Une ligne par ministère publié.
+
+| Colonne | Sens | Unité ou valeurs | Origine |
+|---|---|---|---|
+| `ministere` | Sigle, clé | texte | Fichiers officiels |
+| `nom_complet` | Nom anglais du ministère | texte | Ajouté à la main |
+
+## `dim_categorie`
+
+Une ligne par catégorie de projet.
+
+| Colonne | Sens | Unité ou valeurs | Origine |
+|---|---|---|---|
+| `categorie` | Catégorie traduite, clé | 4 catégories, ou inconnue | Fichiers officiels, règle R15 |
+| `ordre` | Ordre d'affichage | nombre | Ajouté à la main |
+
+## `dim_note`
+
+Une ligne par note de confiance.
+
+| Colonne | Sens | Unité ou valeurs | Origine |
+|---|---|---|---|
+| `note` | Note, clé | rouge, ambre/rouge, ambre, ambre/vert, vert, sans note | Règle R17 |
+| `ordre` | De la plus mauvaise à la meilleure | 1 à 5 ; 6 = sans note | Ajouté à la main |
+| `definition` | Sens officiel, résumé en français | texte | Annexe A du rapport 2024-25 |
+| `couleur` | Couleur pour les graphiques | code hexadécimal | Ajouté à la main |
+
+## `fait_promesse`
+
+Un projet dans une édition : ce qui était promis cette année-là.
+
+| Colonne | Sens | Unité ou valeurs | Origine |
+|---|---|---|---|
+| `projet_id` | Projet | clé vers dim_projet | Règle R10 |
+| `edition` | Édition | clé vers dim_edition | Fichiers officiels |
+| `ministere` | Ministère cette année-là | clé vers dim_ministere | Fichiers officiels |
+| `categorie` | Catégorie | clé vers dim_categorie | Fichiers officiels, règle R15 |
+| `categorie_deduite` | Vrai si la catégorie vient d'une autre édition du même projet | vrai ou faux | Règle R15 |
+| `note` | Note de confiance retenue | clé vers dim_note | Règle R16 |
+| `note_origine` | Qui a donné la note | autorité centrale ; responsable du projet ; vide | Règle R16 |
+| `nom_publie` | Nom du projet cette année-là | texte | Fichiers officiels |
+| `date_debut` | Date de début | date | Fichiers officiels |
+| `date_fin` | Date de fin promise ; date centrale s'il y a une fourchette | date | Règle R2 |
+| `date_fin_basse` | Date de fin la plus tôt | date | Fichiers officiels |
+| `date_fin_haute` | Date de fin la plus tard | date | Fichiers officiels |
+| `date_fin_absence` | Pourquoi la date de fin manque | exempté ; vide ; ... | Règle R3 |
+| `date_fin_precedente` | Date promise dans l'édition précédente ; vide si le projet n'y était pas | date | Calcul |
+| `ecart_mois` | Décalage de la promesse depuis l'édition précédente | mois ; négatif = date avancée | Calcul |
+| `retard_important` | Vrai si la date recule d'au moins 6 mois de calendrier | vrai, faux, ou vide si non calculable | Règle R4 |
+| `retard_grave` | Vrai si la date recule de plus de 12 mois | vrai, faux, ou vide si non calculable | Règle R5 |
+| `definition_a_verifier` | Vrai si la date bouge de plus de 10 ans : la définition de la fin a peut-être changé | vrai, faux, ou vide | Règle R4 bis |
+| `premiere_date_fin` | Première date de fin connue pour ce projet | date | Calcul |
+| `ecart_total_mois` | Décalage depuis la première promesse connue | mois | Calcul |
+| `annees_restantes` | Temps entre le relevé et la fin promise | années ; négatif si la date est passée | Calcul |
+| `tranche_restante` | Temps restant, en groupe | moins de 2 ans ; 2 à 5 ans ; plus de 5 ans | Règle R13 |
+| `eligible_radar` | Vrai si la date de fin est connue et postérieure au relevé | vrai ou faux | Règle R12 |
+| `budget_annee_m` | Budget de l'année | millions de livres | Fichiers officiels |
+| `prevision_annee_m` | Dépense prévue de l'année | millions de livres | Fichiers officiels |
+| `depassement_annuel` | Vrai si la prévision dépasse le budget de plus de 5 % | vrai, faux, ou vide | Règle R8 |
+| `cout_total_m` | Coût total annoncé ; ne pas comparer deux éditions | millions de livres | Règle R9 |
+| `base_prix` | Base de prix écrite dans le fichier | prix réels 2024/25 ; non précisée | Règle R9 |
+| `commentaire_note` | Commentaire du ministère sur la note, noms des responsables masqués | texte anglais | Fichiers officiels |
+| `commentaire_planning` | Commentaire du ministère sur le planning, noms des responsables masqués | texte anglais | Fichiers officiels |

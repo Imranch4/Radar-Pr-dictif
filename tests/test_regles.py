@@ -97,3 +97,32 @@ def test_lecture_csv_garde_le_texte_d_origine():
 def test_base_de_prix():
     assert r.base_prix("Whole Life Cost (£m, Presented in 2024/25 Real Prices)") == "prix réels 2024/25"
     assert r.base_prix("Whole Life Cost (£m)") == "non précisée"
+
+
+@pytest.mark.parametrize("texte, attendu", [
+    ("£1.37m", 1.37), ("-£2.60m", -2.6), ("œ2,302.50", 2302.5), ("ÿœ9941.96", 9941.96),
+    ("$13.40", 13.4), (" £-   ", 0.0), ("0.00%", 0.0),
+])
+def test_montants_des_editions_anciennes(texte, attendu):
+    assert r.lire_montant(texte) == (attendu, None, None, None)
+
+
+@pytest.mark.parametrize("texte, raison", [
+    ("19,853,558", "unité douteuse"), ("£20,494,997 (as of 14th January 2013)", "unité douteuse"),
+    ("Data not provided by department", "non fourni"), ("-", "non fourni"),
+    ("Budget variance less than 5%.", "pas de valeur exacte"), ("Inf", "pas de valeur exacte"),
+])
+def test_montants_absents(texte, raison):
+    assert r.lire_montant(texte) == (None, None, None, raison)
+
+
+def test_noms_simplifies():
+    assert r.nom_simple("The A66 Project") == r.nom_simple("a66")
+    assert r.nom_simple("School Building Programme (1)") != r.nom_simple("School Building Programme (2)")
+
+
+def test_fichier_range_dans_la_mauvaise_edition():
+    assert not r.bonne_edition(["Project name", "2014/2015 Budget (£million)"], 2014)
+    assert r.bonne_edition(["Project name", "2014/2015 Budget (£million)"], 2015)
+    assert not r.bonne_edition(["2018/19 TOTAL Baseline £m"], 2020)
+    assert r.bonne_edition(["Financial Year Baseline (£m)"], 2021)  # aucune année écrite

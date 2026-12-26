@@ -1,0 +1,83 @@
+{
+ "par_edition": {
+  "2013": {
+   "projets_excel": 181,
+   "dates_comparees": 175,
+   "couts_compares": 153,
+   "couts_differents": 1
+  },
+  "2014": {
+   "projets_excel": 189,
+   "dates_comparees": 181,
+   "couts_compares": 173,
+   "couts_differents": 1
+  },
+  "2015": {
+   "projets_excel": 178,
+   "dates_comparees": 169,
+   "couts_compares": 149
+  },
+  "2016": {
+   "projets_excel": 138,
+   "dates_comparees": 123,
+   "couts_compares": 129
+  },
+  "2017": {
+   "projets_excel": 139,
+   "dates_comparees": 130,
+   "couts_compares": 130
+  },
+  "2018": {
+   "projets_excel": 130,
+   "dates_comparees": 125,
+   "couts_compares": 115
+  },
+  "2019": {
+   "projets_excel": 131,
+   "dates_comparees": 125,
+   "couts_compares": 116
+  },
+  "2020": {
+   "projets_excel": 120,
+   "dates_comparees": 115,
+   "couts_compares": 109
+  },
+  "2021": {
+   "projets_excel": 182,
+   "dates_comparees": 176
+  },
+  "2022": {
+   "projets_excel": 232,
+   "dates_comparees": 215
+  },
+  "2023": {
+   "projets_excel": 244,
+   "dates_comparees": 214
+  },
+  "2024": {
+   "projets_excel": 227,
+   "dates_comparees": 199
+  }
+ },
+ "total": {
+  "projets_excel": 2091,
+  "dates_comparees": 1947,
+  "couts_compares": 1074,
+  "couts_differents": 2
+ },
+ "fichiers_non_lus": [],
+ "ecarts": [
+  [
+   2013,
+   "Equitable Life Payment Scheme",
+   "coût",
+   "absent de Silver"
+  ],
+  [
+   2014,
+   "Pre-Pandemic Vaccine",
+   "coût",
+   "absent de Silver"
+  ]
+ ]
+}

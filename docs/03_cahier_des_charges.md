@@ -108,4 +108,8 @@ Base Databricks (Bronze, Silver, Gold), rapport Power BI de 4 pages, fichier Exc
 
 ## Modifications
 
-Aucune à ce jour.
+Toutes datent du 26 décembre 2026 (étape 7), avant la construction du radar.
+
+- **R1 bis. Fichier rangé dans la mauvaise édition.** L'année budgétaire écrite dans le fichier doit correspondre à l'édition. Deux fichiers sont écartés : Environnement (Defra) sur la page 2014, qui contient les données de 2015, et Affaires étrangères (FCO) sur la page 2020, qui contient celles de 2019.
+- **R4 bis. Décalage de plus de 10 ans en une édition.** Certains projets, surtout militaires, passent d'une date de livraison à une date de retrait du service, ou l'inverse. Ce n'est pas un vrai retard. La règle R4 **ne change pas**, mais ces cas portent un drapeau, et les résultats seront publiés avec et sans eux.
+- **R10, précision.** Les identifiants `DOH_` et `DH_` suivis du même numéro désignent le même projet du ministère de la Santé. Le nom est comparé avec ses parenthèses : « BT LSP (South) » et « BT LSP (London) » sont deux projets.
