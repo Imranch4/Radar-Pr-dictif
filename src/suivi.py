@@ -1,7 +1,7 @@
 """R10 : reconnaître le même projet d'une édition à l'autre.
 
-Dans l'ordre : identifiant officiel, nom identique, puis nom proche validé à la
-main dans donnees_reference/noms_relus.csv. Python simple, testé sur GitHub.
+Dans l'ordre : identifiant officiel, nom identique, puis nom proche dont le
+couple est marqué « oui » dans donnees_reference/noms_relus.csv. Python simple, testé sur GitHub.
 """
 import csv
 from pathlib import Path
@@ -23,7 +23,6 @@ def suivre(fiches: list[dict], paires_validees: set[tuple[str, str]] = frozenset
         def associer(fiche, projet, methode):
             pris.add(id(projet))
             projet["noms"].add(nom_simple(fiche["nom"]))
-            projet["dernier_nom"] = nom_simple(fiche["nom"])
             projet["officiel"] = projet["officiel"] or fiche["id_officiel"]
             projet["fiches"].append((edition, fiche["cle_projet"], methode))
 
@@ -35,7 +34,7 @@ def suivre(fiches: list[dict], paires_validees: set[tuple[str, str]] = frozenset
         regles = [
             ("identifiant", lambda f, p: f["id_officiel"] and f["id_officiel"] == p["officiel"]),
             ("nom identique", lambda f, p: nom_simple(f["nom"]) in p["noms"]),
-            ("nom relu à la main", lambda f, p: (p["dernier_nom"], nom_simple(f["nom"])) in paires_validees),
+            ("nom proche vérifié", lambda f, p: any((n, nom_simple(f["nom"])) in paires_validees for n in p["noms"])),
         ]
         restantes, connus = du_jour, list(projets)
         for methode, convient in regles:
@@ -48,7 +47,7 @@ def suivre(fiches: list[dict], paires_validees: set[tuple[str, str]] = frozenset
                     encore.append(fiche)
             restantes = encore
         for fiche in restantes:
-            projet = {"officiel": "", "noms": set(), "dernier_nom": "", "fiches": []}
+            projet = {"officiel": "", "noms": set(), "fiches": []}
             projets.append(projet)
             associer(fiche, projet, "première apparition")
 

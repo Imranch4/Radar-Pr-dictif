@@ -19,7 +19,7 @@ def test_nom_proche_seulement_si_valide():
     f = [fiche(2017, "N1", "Smart Meters"), fiche(2018, "N2", "Smart Metering")]
     assert len({v[0] for v in suivre(f).values()}) == 2
     r = suivre(f, {("smart meters", "smart metering")})
-    assert len({v[0] for v in r.values()}) == 1 and r[(2018, "N2")][1] == "nom relu à la main"
+    assert len({v[0] for v in r.values()}) == 1 and r[(2018, "N2")][1] == "nom proche vérifié"
 
 
 def test_deux_identifiants_differents_restent_deux_projets():

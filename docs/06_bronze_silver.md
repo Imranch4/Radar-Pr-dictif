@@ -47,4 +47,4 @@ Les empreintes des 2 fichiers déposés sont identiques au catalogue.
 - Le masquage couvre les responsables listés dans les fichiers. Une autre personne citée dans un commentaire ne serait pas détectée.
 - La colonne d'origine reste dans Bronze, qui n'est pas publiée.
 - Deux projets de 2026 n'ont pas d'identifiant officiel. Ils ont une clé provisoire faite avec leur nom.
-- La relecture à la main des noms proches (tâche n° 15) concerne les éditions sans identifiant : elle est reportée à l'étape 7, avec ces éditions.
+- Le rapprochement des noms proches (tâche n° 15) concerne les éditions sans identifiant : il est fait à l'[étape 7](07_gold.md).
