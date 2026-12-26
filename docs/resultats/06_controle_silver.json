@@ -1,0 +1,47 @@
+{
+  "empreintes_identiques": "2/2",
+  "2025": {
+    "projets_silver": 213,
+    "projets_excel": 213,
+    "valeurs_comparees": 852,
+    "ecarts": 0,
+    "notes_identiques_au_rapport": true
+  },
+  "2026": {
+    "projets_silver": 189,
+    "projets_excel": 189,
+    "valeurs_comparees": 756,
+    "ecarts": 0,
+    "notes_identiques_au_rapport": true
+  },
+  "rejets": {
+    "benefices : exempté": 48,
+    "benefices : projet en préparation": 11,
+    "benefices : vide": 72,
+    "budget_annee : exempté": 63,
+    "budget_annee : projet en préparation": 8,
+    "budget_annee : vide": 8,
+    "cout_total : exempté": 99,
+    "cout_total : projet en préparation": 13,
+    "date_debut : exempté": 15,
+    "date_debut : non fourni": 1,
+    "date_debut : projet en préparation": 3,
+    "date_debut : vide": 15,
+    "date_fin : exempté": 47,
+    "date_fin : fourchette sans date centrale": 2,
+    "date_fin : projet en préparation": 8,
+    "date_fin : vide": 2,
+    "ecart_annee_pct : exempté": 63,
+    "ecart_annee_pct : projet en préparation": 8,
+    "ecart_annee_pct : vide": 10,
+    "note_autorite : exempté": 30,
+    "note_autorite : projet en préparation": 4,
+    "note_autorite : vide": 201,
+    "note_ministere : exempté": 30,
+    "note_ministere : projet en préparation": 4,
+    "note_ministere : vide": 167,
+    "prevision_annee : exempté": 63,
+    "prevision_annee : projet en préparation": 8,
+    "prevision_annee : vide": 8
+  }
+}

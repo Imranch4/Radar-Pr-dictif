@@ -1,0 +1,70 @@
+"""Dépose les fichiers et le code dans Databricks, puis lance les notebooks.
+
+Usage : python src/executer.py 2025 2026
+        python src/executer.py --sans-depot   (relance seulement les calculs)
+"""
+import argparse
+import io
+import re
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import timedelta
+from pathlib import Path
+
+from databricks.sdk.service.jobs import NotebookTask, SubmitTask, TaskDependency
+from databricks.sdk.service.workspace import ImportFormat, Language
+
+from connexion import RACINE, client, sql
+
+VOLUME = "/Volumes/workspace/bronze/fichiers"
+NOTEBOOKS = ["01_bronze", "02_silver"]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("editions", nargs="*", type=int)
+    parser.add_argument("--sans-depot", action="store_true")
+    args = parser.parse_args()
+    w = client()
+
+    if not args.sans_depot:
+        for couche in ("bronze", "silver", "gold"):
+            sql(w, f"CREATE SCHEMA IF NOT EXISTS workspace.{couche}")
+        sql(w, "CREATE VOLUME IF NOT EXISTS workspace.bronze.fichiers")
+
+        def deposer(chemin: Path) -> None:
+            w.files.upload(f"{VOLUME}/{chemin.parent.name}/{chemin.name}", io.BytesIO(chemin.read_bytes()), overwrite=True)
+
+        chemins = [c for e in args.editions for c in sorted((RACINE / "data" / "raw" / str(e)).glob("*.csv"))]
+        with ThreadPoolExecutor(4) as equipe:
+            list(equipe.map(deposer, chemins))
+        print(f"{len(chemins)} fichiers déposés")
+
+    dossier = f"/Workspace/Users/{w.current_user.me().user_name}/projet-clair"
+    w.workspace.mkdirs(dossier)
+    w.workspace.upload(f"{dossier}/regles.py", (RACINE / "src" / "regles.py").read_bytes(),
+                       format=ImportFormat.RAW, overwrite=True)
+    for nom in NOTEBOOKS:
+        w.workspace.upload(f"{dossier}/{nom}", (RACINE / "databricks" / f"{nom}.py").read_bytes(),
+                           format=ImportFormat.SOURCE, language=Language.PYTHON, overwrite=True)
+
+    debut = time.time()
+    taches = [SubmitTask(task_key=nom, notebook_task=NotebookTask(notebook_path=f"{dossier}/{nom}"),
+                         depends_on=[TaskDependency(NOTEBOOKS[i - 1])] if i else None)
+              for i, nom in enumerate(NOTEBOOKS)]
+    attente = w.jobs.submit(run_name="projet-clair", tasks=taches)
+    try:
+        attente.result(timeout=timedelta(minutes=9))
+    except Exception as erreur:
+        print("Échec :", str(erreur)[:200])
+    for tache in sorted(w.jobs.get_run(attente.run_id).tasks, key=lambda t: t.start_time):
+        sortie = w.jobs.get_run_output(tache.run_id)
+        resultat = sortie.notebook_output.result if sortie.notebook_output else None
+        print(tache.task_key, tache.state.result_state, resultat or sortie.error or "")
+        if sortie.error_trace:
+            print(re.sub(r"\x1b\[[\d;]*m", "", sortie.error_trace)[-800:])
+    print(f"Durée : {time.time() - debut:.0f} s")
+
+
+if __name__ == "__main__":
+    main()
