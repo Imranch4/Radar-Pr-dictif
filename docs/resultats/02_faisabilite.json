@@ -1,0 +1,346 @@
+{
+  "par_annee": {
+    "2013": {
+      "projets": 181,
+      "date_fin_lisible": 175,
+      "avec_identifiant": 0,
+      "commentaire_planning_50_car": 126,
+      "notes": {
+        "amber/green": 46,
+        "amber": 55,
+        "amber/red": 22,
+        "green": 31,
+        "absente": 21,
+        "red": 6
+      }
+    },
+    "2014": {
+      "projets": 192,
+      "date_fin_lisible": 184,
+      "avec_identifiant": 0,
+      "commentaire_planning_50_car": 148,
+      "notes": {
+        "amber/green": 50,
+        "amber": 61,
+        "amber/red": 37,
+        "exempt": 15,
+        "green": 17,
+        "autre": 8,
+        "red": 3,
+        "reset": 1
+      }
+    },
+    "2015": {
+      "projets": 178,
+      "date_fin_lisible": 170,
+      "avec_identifiant": 0,
+      "commentaire_planning_50_car": 150,
+      "notes": {
+        "amber": 60,
+        "amber/green": 42,
+        "amber/red": 39,
+        "green": 25,
+        "exempt": 4,
+        "red": 8
+      }
+    },
+    "2016": {
+      "projets": 138,
+      "date_fin_lisible": 136,
+      "avec_identifiant": 0,
+      "commentaire_planning_50_car": 121,
+      "notes": {
+        "amber/green": 27,
+        "amber/red": 38,
+        "amber": 52,
+        "red": 6,
+        "green": 10,
+        "exempt": 5
+      }
+    },
+    "2017": {
+      "projets": 139,
+      "date_fin_lisible": 136,
+      "avec_identifiant": 55,
+      "commentaire_planning_50_car": 123,
+      "notes": {
+        "amber": 68,
+        "amber/green": 22,
+        "red": 4,
+        "green": 5,
+        "exempt": 5,
+        "amber/red": 34,
+        "reset": 1
+      }
+    },
+    "2018": {
+      "projets": 130,
+      "date_fin_lisible": 125,
+      "avec_identifiant": 0,
+      "commentaire_planning_50_car": 121,
+      "notes": {
+        "amber/red": 38,
+        "exempt": 4,
+        "amber": 56,
+        "amber/green": 22,
+        "green": 2,
+        "red": 8
+      }
+    },
+    "2019": {
+      "projets": 131,
+      "date_fin_lisible": 125,
+      "avec_identifiant": 0,
+      "commentaire_planning_50_car": 124,
+      "notes": {
+        "amber": 64,
+        "green": 4,
+        "amber/red": 38,
+        "amber/green": 18,
+        "red": 4,
+        "exempt": 3
+      }
+    },
+    "2020": {
+      "projets": 120,
+      "date_fin_lisible": 115,
+      "avec_identifiant": 120,
+      "commentaire_planning_50_car": 120,
+      "notes": {
+        "amber": 56,
+        "amber/green": 18,
+        "amber/red": 30,
+        "red": 11,
+        "green": 3,
+        "exempt": 2
+      }
+    },
+    "2021": {
+      "projets": 182,
+      "date_fin_lisible": 176,
+      "avec_identifiant": 182,
+      "commentaire_planning_50_car": 181,
+      "notes": {
+        "amber/green": 29,
+        "green": 12,
+        "amber": 81,
+        "red": 7,
+        "amber/red": 44,
+        "autre": 4,
+        "exempt": 5
+      }
+    },
+    "2022": {
+      "projets": 232,
+      "date_fin_lisible": 215,
+      "avec_identifiant": 232,
+      "commentaire_planning_50_car": 232,
+      "notes": {
+        "amber": 167,
+        "green": 24,
+        "autre": 3,
+        "red": 27,
+        "exempt": 11
+      }
+    },
+    "2023": {
+      "projets": 244,
+      "date_fin_lisible": 214,
+      "avec_identifiant": 244,
+      "commentaire_planning_50_car": 243,
+      "notes": {
+        "amber": 183,
+        "green": 26,
+        "red": 23,
+        "exempt": 11,
+        "autre": 1
+      }
+    },
+    "2024": {
+      "projets": 227,
+      "date_fin_lisible": 199,
+      "avec_identifiant": 227,
+      "commentaire_planning_50_car": 227,
+      "notes": {
+        "amber": 163,
+        "red": 27,
+        "green": 25,
+        "exempt": 12
+      }
+    },
+    "2025": {
+      "projets": 213,
+      "date_fin_lisible": 183,
+      "avec_identifiant": 213,
+      "commentaire_planning_50_car": 192,
+      "notes": {
+        "amber": 135,
+        "red": 31,
+        "green": 30,
+        "autre": 3,
+        "exempt": 14
+      }
+    },
+    "2026": {
+      "projets": 189,
+      "date_fin_lisible": 160,
+      "avec_identifiant": 187,
+      "commentaire_planning_50_car": 167,
+      "notes": {
+        "amber": 109,
+        "exempt": 16,
+        "green": 29,
+        "red": 34,
+        "autre": 1
+      }
+    }
+  },
+  "transitions": {
+    "2013->2014": {
+      "projets_avant": 181,
+      "retrouves": 117,
+      "nom exact": 116,
+      "nom proche": 1,
+      "deux_dates_lisibles": 109,
+      "recul_6_mois": 15,
+      "part_recul_6_mois_pct": 13.8,
+      "recul_plus_12_mois": 10,
+      "date_avancee_6_mois": 5
+    },
+    "2014->2015": {
+      "projets_avant": 192,
+      "retrouves": 132,
+      "nom exact": 129,
+      "nom proche": 3,
+      "deux_dates_lisibles": 126,
+      "recul_6_mois": 27,
+      "part_recul_6_mois_pct": 21.4,
+      "recul_plus_12_mois": 15,
+      "date_avancee_6_mois": 1
+    },
+    "2015->2016": {
+      "projets_avant": 178,
+      "retrouves": 92,
+      "nom exact": 90,
+      "nom proche": 2,
+      "deux_dates_lisibles": 87,
+      "recul_6_mois": 17,
+      "part_recul_6_mois_pct": 19.5,
+      "recul_plus_12_mois": 13,
+      "date_avancee_6_mois": 8
+    },
+    "2016->2017": {
+      "projets_avant": 138,
+      "retrouves": 104,
+      "nom exact": 103,
+      "nom proche": 1,
+      "deux_dates_lisibles": 102,
+      "recul_6_mois": 22,
+      "part_recul_6_mois_pct": 21.6,
+      "recul_plus_12_mois": 14,
+      "date_avancee_6_mois": 11
+    },
+    "2017->2018": {
+      "projets_avant": 139,
+      "retrouves": 100,
+      "nom exact": 96,
+      "nom proche": 4,
+      "deux_dates_lisibles": 99,
+      "recul_6_mois": 16,
+      "part_recul_6_mois_pct": 16.2,
+      "recul_plus_12_mois": 9,
+      "date_avancee_6_mois": 3
+    },
+    "2018->2019": {
+      "projets_avant": 130,
+      "retrouves": 106,
+      "nom exact": 106,
+      "deux_dates_lisibles": 100,
+      "recul_6_mois": 14,
+      "part_recul_6_mois_pct": 14.0,
+      "recul_plus_12_mois": 11,
+      "date_avancee_6_mois": 8
+    },
+    "2019->2020": {
+      "projets_avant": 131,
+      "retrouves": 101,
+      "nom exact": 101,
+      "deux_dates_lisibles": 94,
+      "recul_6_mois": 20,
+      "part_recul_6_mois_pct": 21.3,
+      "recul_plus_12_mois": 18,
+      "date_avancee_6_mois": 5
+    },
+    "2020->2021": {
+      "projets_avant": 120,
+      "retrouves": 84,
+      "identifiant": 76,
+      "nom exact": 8,
+      "deux_dates_lisibles": 78,
+      "recul_6_mois": 20,
+      "part_recul_6_mois_pct": 25.6,
+      "recul_plus_12_mois": 12,
+      "date_avancee_6_mois": 5
+    },
+    "2021->2022": {
+      "projets_avant": 182,
+      "retrouves": 156,
+      "identifiant": 156,
+      "deux_dates_lisibles": 145,
+      "recul_6_mois": 30,
+      "part_recul_6_mois_pct": 20.7,
+      "recul_plus_12_mois": 20,
+      "date_avancee_6_mois": 4
+    },
+    "2022->2023": {
+      "projets_avant": 232,
+      "retrouves": 203,
+      "identifiant": 203,
+      "deux_dates_lisibles": 176,
+      "recul_6_mois": 39,
+      "part_recul_6_mois_pct": 22.2,
+      "recul_plus_12_mois": 27,
+      "date_avancee_6_mois": 8
+    },
+    "2023->2024": {
+      "projets_avant": 244,
+      "retrouves": 191,
+      "identifiant": 191,
+      "deux_dates_lisibles": 162,
+      "recul_6_mois": 38,
+      "part_recul_6_mois_pct": 23.5,
+      "recul_plus_12_mois": 21,
+      "date_avancee_6_mois": 15
+    },
+    "2024->2025": {
+      "projets_avant": 227,
+      "retrouves": 198,
+      "identifiant": 198,
+      "deux_dates_lisibles": 164,
+      "recul_6_mois": 52,
+      "part_recul_6_mois_pct": 31.7,
+      "recul_plus_12_mois": 32,
+      "date_avancee_6_mois": 4
+    },
+    "2025->2026": {
+      "projets_avant": 213,
+      "retrouves": 170,
+      "identifiant": 170,
+      "deux_dates_lisibles": 138,
+      "recul_6_mois": 49,
+      "part_recul_6_mois_pct": 35.5,
+      "recul_plus_12_mois": 35,
+      "date_avancee_6_mois": 6
+    }
+  },
+  "total": {
+    "lignes": 2496,
+    "projets_distincts_estimes": 742,
+    "projets_vus_au_moins_3_rapports": 399,
+    "projets_vus_au_moins_5_rapports": 184,
+    "observations_avant_apres": 1580,
+    "recul_6_mois": 359,
+    "part_recul_6_mois_pct": 22.7,
+    "part_recul_plus_12_mois_pct": 15.0
+  }
+}

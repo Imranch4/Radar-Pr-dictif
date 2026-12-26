@@ -46,3 +46,6 @@ powerbi/sauvegardes/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# ---------- Petit catalogue des fichiers officiels (adresses et empreintes) ----------
+!docs/resultats/02_catalogue_fichiers.csv
