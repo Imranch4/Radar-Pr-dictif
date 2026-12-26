@@ -68,17 +68,42 @@ DICTIONNAIRE = {
     }),
 }
 
+# Tables remplies par 05_signaux, après la lecture des commentaires par l'IA.
+DICTIONNAIRE_SIGNAUX = {
+    "dim_signal": ("Une ligne par type de signal", {
+        "signal": ("Type de signal, clé", "6 types", "Liste écrite avant les résultats"),
+        "libelle": ("Nom affiché", "texte", "Ajouté à la main"),
+        "faible": ("Faux pour un retard déjà annoncé, qui n'est plus un signal faible", "vrai ou faux", "Ajouté à la main"),
+        "ordre": ("Ordre d'affichage", "nombre", "Ajouté à la main"),
+    }),
+    "fait_lecture": ("Un commentaire lu par l'IA : un projet dans une édition", {
+        "projet_id": ("Projet", "clé vers dim_projet", "Règle R10"),
+        "edition": ("Édition", "clé vers dim_edition", "Fichiers officiels"),
+        "ton": ("Ton général du commentaire", "rassurant ; prudent ; inquiet ; vide", "IA"),
+        "signaux_faibles": ("Nombre de signaux faibles gardés", "0 à 3", "IA, règle R19"),
+        "retard_annonce": ("Vrai si le commentaire dit que la date a déjà reculé", "vrai ou faux", "IA, règle R19"),
+        "modele": ("Modèle d'IA utilisé", "texte", "Groq"),
+    }),
+    "fait_signal": ("Un signal trouvé par l'IA, avec sa preuve", {
+        "projet_id": ("Projet", "clé vers dim_projet", "Règle R10"),
+        "edition": ("Édition", "clé vers dim_edition", "Fichiers officiels"),
+        "signal": ("Type de signal", "clé vers dim_signal", "IA"),
+        "citation": ("Phrase copiée mot pour mot du commentaire", "texte anglais", "Fichiers officiels, règle R19"),
+    }),
+}
+
 
 def main() -> None:
+    tout = {**DICTIONNAIRE, **DICTIONNAIRE_SIGNAUX}
     lignes = ["# Dictionnaire des données (couche Gold)", "",
               "Fichier créé par `python src/dictionnaire.py`. Les règles R1 à R21 sont dans le "
               "[cahier des charges](03_cahier_des_charges.md).", ""]
-    for table, (contenu, colonnes) in DICTIONNAIRE.items():
+    for table, (contenu, colonnes) in tout.items():
         lignes += [f"## `{table}`", "", contenu + ".", "", "| Colonne | Sens | Unité ou valeurs | Origine |", "|---|---|---|---|"]
         lignes += [f"| `{c}` | {sens} | {valeurs} | {origine} |" for c, (sens, valeurs, origine) in colonnes.items()] + [""]
     chemin = Path(__file__).resolve().parent.parent / "docs" / "dictionnaire.md"
     chemin.write_text("\n".join(lignes), encoding="utf-8")
-    print(f"{chemin.name} : {sum(len(c) for _, c in DICTIONNAIRE.values())} colonnes")
+    print(f"{chemin.name} : {sum(len(c) for _, c in tout.values())} colonnes")
 
 
 if __name__ == "__main__":

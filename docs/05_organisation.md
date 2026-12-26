@@ -25,7 +25,7 @@ Les numéros commencent à 5 : GitHub numérote ensemble les issues et les pull 
 |---|---|
 | #11 Créer le compte Databricks | Un compte est personnel |
 | #15 Relire les noms rapprochés | Une ressemblance ne prouve pas que deux projets sont le même |
-| #25 Relire 80 commentaires | L'IA ne doit pas se noter elle-même |
+| #25 Relire 80 commentaires | L'IA ne doit pas se noter elle-même. Finalement fait par une autre IA, et annoncé comme tel |
 | #39 Rendre le dépôt public | La décision engage son auteur |
 
 ## Les habitudes de travail
