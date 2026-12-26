@@ -1,0 +1,48 @@
+# ---------- Secrets : ne vont JAMAIS sur GitHub ----------
+.env
+.env.*
+!.env.example
+.databrickscfg
+.databricks/
+
+# ---------- Données : trop lourdes, on les retélécharge ----------
+# Les fichiers bruts contiennent aussi le nom des responsables de projet.
+data/raw/
+data/interim/
+data/gold/
+*.csv
+*.xls
+*.xlsx
+*.ods
+*.zip
+*.parquet
+# Seule exception : le fichier Excel de contrôle, livré à l'étape 11
+!excel/*.xlsx
+~$*
+
+# ---------- Modèles d'IA ----------
+models/
+*.joblib
+*.pkl
+*.gguf
+
+# ---------- Python ----------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ---------- Power BI ----------
+# Le rapport est enregistré au format "projet" (.pbip), lisible par Git.
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+*.pbix
+powerbi/sauvegardes/
+
+# ---------- Système et éditeur ----------
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
