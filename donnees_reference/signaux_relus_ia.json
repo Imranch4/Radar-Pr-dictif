@@ -1,0 +1,449 @@
+{
+ "relu_par": "assistant IA (Claude), pas une personne",
+ "relu_le": "2026-12-26",
+ "avis": {
+  "DWP_0042_2122-Q3|2025": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "MOJ_0050_2122-Q3|2026": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "BEIS_0115_2223-Q1|2024": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "HMRC_0020_1819-Q3|2022": {
+   "avis": [
+    "faux"
+   ],
+   "oubli": "oui"
+  },
+  "HO_0039_1920-Q4|2023": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "HO_0331_2324-Q4|2024": {
+   "avis": [
+    "faux",
+    "juste"
+   ],
+   "oubli": "oui"
+  },
+  "HMRC_0015_1617-Q1|2019": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "MOD_0033_1112-Q1|2019": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "MOD_0119_1920-Q2|2022": {
+   "avis": [],
+   "oubli": "oui"
+  },
+  "HO_0043_2021-Q4|2022": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "oui"
+  },
+  "CO_0120_2223-Q1|2023": {
+   "avis": [
+    "juste",
+    "faux"
+   ],
+   "oubli": "non"
+  },
+  "HMRC_0013_1415-Q4|2019": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "MOJ_0050_2021-Q1|2022": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "MOD_0140_2122-Q1|2023": {
+   "avis": [
+    "juste",
+    "juste",
+    "doute"
+   ],
+   "oubli": "non"
+  },
+  "DESNZ_0472_2425-Q4|2026": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "CO_0013_1516-Q2|2018": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "DCMS_0008_1516-Q4|2022": {
+   "avis": [
+    "faux",
+    "juste"
+   ],
+   "oubli": "oui"
+  },
+  "MOJ_0040_1718-Q3|2021": {
+   "avis": [
+    "faux",
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "BIS_0015_1516-Q1|2019": {
+   "avis": [
+    "juste",
+    "faux"
+   ],
+   "oubli": "oui"
+  },
+  "HO_0039_1920-Q4|2021": {
+   "avis": [],
+   "oubli": "doute"
+  },
+  "DEFRA_0007_2021-Q1|2026": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "CO_0027_2021-Q4|2024": {
+   "avis": [],
+   "oubli": "oui"
+  },
+  "DCMS_0008_1516-Q4|2021": {
+   "avis": [],
+   "oubli": "oui"
+  },
+  "DEFRA_0349_2324-Q4|2025": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "DFT_0033_1819-Q1|2022": {
+   "avis": [
+    "juste",
+    "juste",
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "MHCLG_0017_2122-Q2|2024": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "DWP_0024_1516-Q3|2018": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "oui"
+  },
+  "MOD_0122_2021-Q4|2023": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "oui"
+  },
+  "DFE_0006_1415-Q3|2018": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "HO_0036_1617-Q2|2021": {
+   "avis": [
+    "juste",
+    "juste"
+   ],
+   "oubli": "oui"
+  },
+  "HO_0042_2021-Q3|2026": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "MOD_0079_1213-Q1|2025": {
+   "avis": [
+    "juste",
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "MOJ_0021_1314-Q1|2018": {
+   "avis": [],
+   "oubli": "doute"
+  },
+  "MOJ_0111_2122-Q2|2026": {
+   "avis": [
+    "juste",
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "DWP_0028_1819-Q3|2023": {
+   "avis": [
+    "juste",
+    "faux"
+   ],
+   "oubli": "oui"
+  },
+  "MHCLG_0004_2021-Q4|2026": {
+   "avis": [],
+   "oubli": "oui"
+  },
+  "MOD_0047_1112-Q1|2024": {
+   "avis": [],
+   "oubli": "oui"
+  },
+  "DFE_0007_1617-Q1|2018": {
+   "avis": [],
+   "oubli": "oui"
+  },
+  "MOD_0116_1718-Q2|2019": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "oui"
+  },
+  "MOJ_0053_2021-Q4|2025": {
+   "avis": [
+    "faux"
+   ],
+   "oubli": "non"
+  },
+  "MOJ_0049_2122-Q3|2026": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "CO_0025_2021-Q3|2023": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "DFE_0017_2021-Q3|2021": {
+   "avis": [],
+   "oubli": "oui"
+  },
+  "DFT_0033_1819-Q1|2025": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "oui"
+  },
+  "DFT_0027_1617-Q1|2018": {
+   "avis": [],
+   "oubli": "doute"
+  },
+  "MOD_0109_1617-Q2|2024": {
+   "avis": [
+    "juste",
+    "juste",
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "MOJ_0060_2122-Q3|2024": {
+   "avis": [],
+   "oubli": "oui"
+  },
+  "DFE_0017_2021-Q3|2024": {
+   "avis": [
+    "juste",
+    "faux",
+    "faux"
+   ],
+   "oubli": "non"
+  },
+  "DFT_0020_1314-Q2|2019": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "HO_0039_1920-Q4|2025": {
+   "avis": [
+    "juste",
+    "juste",
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "MOD_0120_2021-Q2|2024": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "oui"
+  },
+  "SANS-ID_M20-LORRY-AREA_2017|2019": {
+   "avis": [
+    "doute",
+    "faux"
+   ],
+   "oubli": "non"
+  },
+  "DCMS_0008_1516-Q4|2018": {
+   "avis": [],
+   "oubli": "doute"
+  },
+  "DFT_0027_1617-Q1|2021": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "oui"
+  },
+  "MOD_0125_2021-Q4|2023": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "oui"
+  },
+  "MOD_0042_1112-Q1|2019": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "BEIS_0009_2021-Q3|2021": {
+   "avis": [
+    "faux"
+   ],
+   "oubli": "oui"
+  },
+  "DFT_0052_2122-Q1|2026": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "DECC_0010_1112-Q1|2024": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "HO_0039_1920-Q4|2026": {
+   "avis": [],
+   "oubli": "oui"
+  },
+  "MOD_0100_1516-Q1|2021": {
+   "avis": [],
+   "oubli": "oui"
+  },
+  "HO_0036_1617-Q2|2019": {
+   "avis": [
+    "juste",
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "DFT_0041_2021-Q1|2021": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "DFT_0020_1314-Q2|2018": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "MOD_0137_2122-Q1|2022": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "DFE_0272_2324-Q2|2026": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "BEIS_0102_2122-Q4|2023": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "BIS_0015_1516-Q1|2022": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "DWP_0016_1213-Q2|2018": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "oui"
+  },
+  "HMRC_0017_1617-Q2|2022": {
+   "avis": [
+    "juste",
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "DHSC_0096_2122-Q4|2023": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "MOD_0116_1718-Q2|2021": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "MOD_0001_1112-Q1|2025": {
+   "avis": [
+    "juste",
+    "faux"
+   ],
+   "oubli": "non"
+  },
+  "MOJ_0057_2122-Q1|2025": {
+   "avis": [
+    "juste",
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "DFT_0029_1617-Q1|2018": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "MOD_0055_1112-Q1|2025": {
+   "avis": [
+    "faux"
+   ],
+   "oubli": "non"
+  },
+  "CO_0028_2021-Q4|2022": {
+   "avis": [],
+   "oubli": "non"
+  },
+  "MOD_0143_2122-Q1|2025": {
+   "avis": [
+    "juste",
+    "juste"
+   ],
+   "oubli": "non"
+  },
+  "DFE_0019_2021-Q3|2023": {
+   "avis": [],
+   "oubli": "oui"
+  },
+  "MOD_0036_1112-Q1|2019": {
+   "avis": [
+    "juste"
+   ],
+   "oubli": "non"
+  }
+ }
+}
