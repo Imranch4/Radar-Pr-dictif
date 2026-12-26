@@ -49,3 +49,6 @@ desktop.ini
 
 # ---------- Petit catalogue des fichiers officiels (adresses et empreintes) ----------
 !docs/resultats/02_catalogue_fichiers.csv
+
+# ---------- Verrou du script de création des tâches ----------
+outils/.creation_en_cours
