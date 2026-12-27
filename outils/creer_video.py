@@ -31,7 +31,7 @@ PHRASES = [
     ("courbe0", "En 2013, le gouvernement britannique promet un nouveau réseau radio pour ses services d'urgence.", None),
     ("courbe1", "Fin prévue : décembre 2020. Les sept premiers rapports répètent la même date.", None),
     ("courbe2", "Puis elle glisse. Aujourd'hui, on annonce fin 2030 : presque dix ans de plus.", None),
-    ("question", "Un seul rapport ne montre pas cette dérive. Projet Clair met bout à bout quatorze ans de rapports officiels.", None),
+    ("question", "Un seul rapport ne montre pas cette dérive. Projet Clair rassemble quatorze ans de rapports officiels.", None),
     ("chaine", "Databricks nettoie les fichiers en trois couches et retire le nom des responsables. Power BI montre le résultat.",
      "Data briks nettoie les fichiers en trois couches et retire le nom des responsables. Paoueur Bi Aïe montre le résultat."),
     ("portefeuille", "En 2026, 49 projets sur 138 ont reculé d'au moins six mois. C'est plus d'un sur trois.", None),
