@@ -42,3 +42,7 @@ Dans 12 projets du rapport 2026, le commentaire dit que la date de fin n'a pas c
 1. `python src/exporter_power_bi.py` copie Gold dans `C:/Users/Public/projet-clair`.
 2. Ouvrir `powerbi/Projet Clair.pbip`, puis cliquer sur « Actualiser ». Sur un autre PC, changer le paramètre `Dossier`.
 3. `python outils/verifier_powerbi.py` compare les 15 chiffres.
+
+## La vidéo
+
+[projet-clair.mp4](video/projet-clair.mp4) : 1 minute 19, sous-titrée, lisible sans le son. Elle est fabriquée par [outils/creer_video.py](../outils/creer_video.py) : la courbe est dessinée avec les vraies données, et le programme s'arrête si les principaux chiffres dits à l'oral ne correspondent plus aux données. La voix est une voix de synthèse (Piper, voix SIWIS, CC-BY 4.0), et la vidéo le dit.

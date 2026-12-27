@@ -1,0 +1,5 @@
+# Seulement pour refaire la vidéo : python outils/creer_video.py
+-r requirements-databricks.txt
+imageio-ffmpeg==0.8.2
+pillow==13.0.0
+piper-tts==1.9.2
