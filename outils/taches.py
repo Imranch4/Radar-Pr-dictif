@@ -48,7 +48,7 @@ TACHES = [
     (11, "Power BI : les 4 pages", "Portefeuille, machine à remonter le temps, radar, fiche projet.", False),
     (11, "Excel : fichier de contrôle avec Power Query", "Refait les totaux depuis les fichiers d'origine, sans passer par Databricks. Il faut une version d'Excel.", False),
     (11, "Vérifier 15 chiffres de Power BI en SQL", "Cible : 15 sur 15 identiques.", False),
-    (11, "README en français et en anglais", "Résultats, limites, licence des données, aucun lien avec Framatome, raison d'utiliser PySpark.", False),
+    (11, "README en français et en anglais", "Résultats, limites, licence des données, aucun lien officiel avec le gouvernement britannique, raison d'utiliser PySpark.", False),
     (11, "Vidéo de démonstration de 90 secondes", "Choisir un projet, reculer de 3 ans, montrer l'avertissement, puis ce qui s'est passé.", False),
     (11, "Vérifier l'historique et rendre le dépôt public", "Décision à prendre par une personne, après contrôle des secrets et des données.", False),
 

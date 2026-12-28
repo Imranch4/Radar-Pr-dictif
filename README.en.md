@@ -104,4 +104,4 @@ The commands are written for Git Bash. Then open `powerbi/Projet Clair.pbip` in 
 
 Source: [Major projects data](https://www.gov.uk/government/collections/major-projects-data), gov.uk, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). The project analyses projects, not people: the names of senior officials are removed during cleaning.
 
-Personal project, with **no official link to Framatome** or to the UK government.
+Personal project, with **no official link** to the UK government.

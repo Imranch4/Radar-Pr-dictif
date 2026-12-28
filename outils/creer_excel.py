@@ -26,7 +26,7 @@ TEXTE = [
     "Retard important : la date recule d'au moins 6 mois depuis le rapport précédent. Retard grave : de plus de 12 mois.",
     "Limite : ce contrôle vérifie le calcul des retards. La lecture des dates est contrôlée à part, avec les fichiers officiels.",
     "Source : rapports annuels GMPP, gov.uk, Open Government Licence v3.0.",
-    "Projet personnel, sans lien officiel avec Framatome ni avec le gouvernement britannique.",
+    "Projet personnel, sans lien officiel avec le gouvernement britannique.",
 ]
 
 

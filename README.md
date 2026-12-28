@@ -106,4 +106,4 @@ Les commandes sont écrites pour Git Bash. Ouvrir ensuite `powerbi/Projet Clair.
 
 Source : [Major projects data](https://www.gov.uk/government/collections/major-projects-data), gov.uk, sous [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). On analyse des projets, pas des personnes : le nom des responsables est supprimé dès le nettoyage.
 
-Projet personnel, **sans aucun lien officiel avec Framatome** ni avec le gouvernement britannique.
+Projet personnel, **sans aucun lien officiel** avec le gouvernement britannique.
