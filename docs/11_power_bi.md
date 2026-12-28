@@ -46,3 +46,11 @@ Dans 12 projets du rapport 2026, le commentaire dit que la date de fin n'a pas c
 ## La vidéo
 
 [projet-clair.mp4](video/projet-clair.mp4) : 1 minute 19, sous-titrée, lisible sans le son. Elle est fabriquée par [outils/creer_video.py](../outils/creer_video.py) : la courbe est dessinée avec les vraies données, et le programme s'arrête si les principaux chiffres dits à l'oral ne correspondent plus aux données. La voix est une voix de synthèse (Piper, voix SIWIS, CC-BY 4.0), et la vidéo le dit.
+
+## Le contrôle dans Excel
+
+[controle.xlsx](../excel/controle.xlsx) recalcule les retards avec **Power Query**, sans Databricks, puis met les deux résultats côte à côte. **Les 14 rapports sont identiques** : projets, projets comparés, retards importants et retards graves. Si on change exprès un total de Databricks, la ligne passe bien à « DIFFERENT ».
+
+- Le code est lisible dans [controle.m](../excel/controle.m). Dans Excel : Données, puis « Actualiser tout ».
+- **Limite :** Excel part des dates déjà nettoyées. Il vérifie le calcul des retards, pas la lecture des dates, contrôlée à part avec les fichiers officiels (étapes 6 et 7).
+- Pour refaire le classeur : `python outils/creer_excel.py`, puis `powershell -ExecutionPolicy Bypass -File outils/remplir_excel.ps1` (Windows avec Excel).
