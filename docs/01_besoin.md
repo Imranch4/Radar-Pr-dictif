@@ -1,6 +1,6 @@
 # Étape 1 : expression du besoin
 
-> Hélène, la directrice de portefeuille, est un **personnage fictif**. L'entretien est un jeu de rôle qui sert à cadrer le projet : ce ne sont des faits ni sur Framatome, ni sur le gouvernement britannique.
+> Hélène, la directrice de portefeuille, est un **personnage fictif**. L'entretien est un jeu de rôle qui sert à cadrer le projet : ce ne sont pas des faits sur une vraie entreprise, ni sur le gouvernement britannique.
 
 ## 1. Le problème
 

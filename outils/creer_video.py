@@ -215,7 +215,7 @@ def scene(nom: str, r: float, t: float, donnees: dict) -> Image.Image:
         texte(d, (960, 250), "Projet Clair", 120, BLANC, True, "mm")
         texte(d, (960, 355), "le radar des grands projets", 50, "#B8CCE0", ancre="mm")
         texte(d, (960, 520), "Databricks  ·  PySpark  ·  SQL  ·  Python  ·  Power BI", 42, ORANGE, True, "mm")
-        for i, l in enumerate(["Projet personnel, sans lien officiel avec Framatome ni avec le gouvernement britannique.",
+        for i, l in enumerate(["Projet personnel, sans lien officiel avec le gouvernement britannique.",
                                "Source : rapports annuels GMPP, gov.uk, Open Government Licence v3.0.",
                                "Voix de synthèse : Piper, voix SIWIS (CC-BY 4.0)."]):
             texte(d, (960, 660 + i * 50), l, 30, "#B8CCE0", ancre="mm")

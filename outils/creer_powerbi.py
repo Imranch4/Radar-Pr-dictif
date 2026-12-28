@@ -15,7 +15,7 @@ SCHEMAS = "https://developer.microsoft.com/json-schemas/fabric"
 THEME = "Fluent2-CY26SU12"
 SOURCE = "C:\\Users\\Public\\projet-clair"
 EXEMPLE = "EMERGENCY SERVICES MOBILE COMMUNICATIONS"
-NOTE = "Source : rapports annuels GMPP, gov.uk (Open Government Licence v3.0). Projet personnel, sans lien avec Framatome."
+NOTE = "Source : rapports annuels GMPP, gov.uk (Open Government Licence v3.0). Projet personnel, sans lien officiel avec le gouvernement britannique."
 BLEU, ROUGE, GRIS, VERT, ORANGE = "#1F4E79", "#C0392B", "#8A94A3", "#3C8D5A", "#E07B39"
 
 
