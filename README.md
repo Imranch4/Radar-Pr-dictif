@@ -20,5 +20,5 @@ Databricks Free Edition (PySpark, Delta, SQL), Python, Power BI, Excel (Power Qu
 
 ## À savoir
 
-- Projet personnel de portfolio, **sans aucun lien officiel avec Framatome** ni avec le gouvernement britannique.
+- Projet personnel, **sans aucun lien officiel** avec le gouvernement britannique.
 - On analyse des projets, pas des personnes : les noms des responsables seront supprimés dès le nettoyage.
