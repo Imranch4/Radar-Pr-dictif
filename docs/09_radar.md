@@ -56,10 +56,6 @@ La fourchette vient du groupe seul : elle ne tient pas compte de la note ni du p
 
 `gold.fait_prevision` contient les éditions 2018, 2019, 2021 et 2022 à 2026. Celles de 2022 à 2025 ont été ajoutées par le test final (étape 10). Relancer : `python src/executer.py --sans-depot --depuis 06_radar`. Les 397 prévisions de 2018, 2019 et 2021 sont identiques sur le PC et dans Databricks.
 
-## Reste à faire
-
-La comparaison avec et sans les signaux faibles (règle R21) attend que l'IA ait lu assez de commentaires. Le radar principal n'en dépend pas.
-
 ## Essai d'amélioration : règles écrites avant de voir un résultat (26 décembre 2026)
 
 Le premier réglage était faible. **Un seul** autre essai est fait, avant le test final.
@@ -89,3 +85,13 @@ Le premier réglage était faible. **Un seul** autre essai est fait, avant le te
 - **Ajouter tous les indices fait moins bien** : avec 110 retards en 6 éditions, le calcul apprend des coïncidences.
 - Sur ces six éditions, le radar ne classe pas mieux l'ensemble des projets que la note officielle ; il trouve un peu plus de retards dans ses 10 premiers.
 - Conclusion : la limite semble venir des données publiées, plus que du calcul testé ici. Le code de l'essai est gardé dans `src/modele.py` et `src/ameliorer_radar.py`, mais le radar ne l'utilise pas.
+
+## Avec ou sans les signaux de l'IA : règles écrites avant de voir un résultat (30 décembre 2026)
+
+L'IA a fini de lire les 2 080 commentaires. **La question (règle R21) :** ses réponses aident-elles à classer les projets ?
+
+- **Éditions :** 2015, 2016, 2017, 2018, 2019 et 2021, comme dans l'essai précédent. Les éditions 2023 à 2026 ne sont pas chargées et le test final n'est pas relancé.
+- **Trois indices**, ajoutés un par un puis ensemble : le nombre de signaux faibles (0, 1, 2 ou 3), un retard déjà annoncé dans le texte (oui ou non), le ton (rassurant, prudent, inquiet).
+- **Même calcul que pour la note et le passé :** un indice deux fois plus fréquent chez les projets en retard multiplie la cote par deux. Un projet sans commentaire forme un groupe à part.
+- **Les signaux aident** si une version classe mieux d'au moins 0,02 en moyenne, dans au moins 4 éditions sur 6, sans trouver moins de retards. Sinon, on écrit qu'ils n'apportent rien.
+- **Dans tous les cas, le radar principal ne change pas.** Le test final est déjà fait, et il n'y a plus de données neuves pour vérifier un nouveau radar.
