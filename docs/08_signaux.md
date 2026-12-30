@@ -22,7 +22,7 @@ Une citation exacte prouve que la phrase existe. Elle ne prouve pas que l'IA l'a
 
 - Aucune personne n'a relu les signaux. Deux IA peuvent se tromper de la même façon : le taux d'accord n'est pas une preuve de justesse.
 - Le relecteur a vu la réponse de la première IA avant de juger. Il a pu être influencé.
-- Le quota gratuit de Groq est de 100 requêtes et 200 000 jetons par jour. La lecture complète prend plusieurs jours.
+- Le quota gratuit de Groq est de 100 requêtes et 200 000 jetons par jour. La lecture complète a pris du 26 au 30 décembre 2026.
 
 ## Relecture : faite par une IA, pas par une personne (26 décembre 2026)
 
@@ -39,3 +39,13 @@ Les 80 commentaires ont été relus par un assistant IA (Claude), différent du 
 - Avant ce contrôle, le programme avait déjà rejeté 11 signaux sur 85, dont 10 citations introuvables.
 - La consigne n'a pas été changée après ces résultats.
 - **Décision :** le radar principal n'utilise pas les signaux. Une version avec signaux est calculée à côté, pour voir s'ils apportent quelque chose (règle R21).
+
+## Lecture complète : terminée (30 décembre 2026)
+
+- **2 080 commentaires lus sur 2 080**, en 189 appels à l'IA.
+- **1 825 signaux gardés, 264 rejetés** par le programme, dont 242 parce que la citation n'existe pas dans le texte.
+- Signaux gardés : 439 « dépend d'un tiers », 331 « retard déjà annoncé », 296 « planning tendu », 272 « date incertaine », 249 « manque de moyens », 238 « difficulté non résolue ».
+- Ton : 1 011 prudents, 824 rassurants, 245 inquiets.
+- Dans Databricks, chaque citation gardée a été cherchée une deuxième fois dans le texte : aucune ne manque.
+
+Les signaux aident-ils le radar ? Réponse dans [09_radar.md](09_radar.md) : pas assez pour les utiliser.

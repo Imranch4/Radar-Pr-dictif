@@ -75,13 +75,13 @@ flowchart LR
 - **Excel and Databricks:** delays are recalculated with Power Query, and all 14 reports give the same totals ([workbook](excel/controle.xlsx)).
 - **Source files:** separate code reads the official Excel files, while the pipeline reads the CSV files.
 - **In Databricks:** 20 checks stop the pipeline if something is wrong.
-- **On GitHub:** 87 tests run on every change.
+- **On GitHub:** 92 tests run on every change.
 
 ## Limits
 
 - **A later date is not a failure**, and neither is a red rating: it is a warning. A project that leaves the report is not necessarily finished.
 - **The radar never gives a certainty**, only a range and the number of projects compared.
-- **The AI that reads the commentaries does not influence the radar.** It always quotes the exact sentence, but only 73% of its weak signals were judged correct. The full reading is not finished.
+- **The AI that reads the commentaries does not influence the radar.** It always quotes the exact sentence, but only 73% of its weak signals were judged correct. Once all 2,080 commentaries had been read, the radar was compared with and without these signals: the gain is too fragile to keep them ([details, in French](docs/09_radar.md)).
 - **Some checks were done by an AI assistant, not by a person:** 80 commentaries and 86 pairs of similar project names. The documentation says so.
 - **The 2021 report covers 18 months** instead of 12. It is excluded from the radar's calculations.
 
