@@ -39,7 +39,7 @@ Les deux coûts différents sont voulus : l'un est donné en livres au lieu de m
 | Nom identique | 704 |
 | Nom proche vérifié | 70 |
 
-Pour les noms proches, 86 couples ont été examinés : 70 « oui », 8 « non » et 8 « doute » (projets laissés séparés). **Ces décisions ont été prises par un assistant IA, pas par une personne**, à partir du nom, de la date de début et de la description, sans regarder les dates de fin. Chaque décision et sa raison sont dans [noms_relus.csv](../donnees_reference/noms_relus.csv).
+Pour les noms proches, 86 couples ont été examinés : 70 « oui », 8 « non » et 8 « doute » (projets laissés séparés). **Ces décisions viennent d'un modèle d'IA, sans relecture humaine**, à partir du nom, de la date de début et de la description, sans regarder les dates de fin. Chaque décision et sa raison sont dans [noms_relus.csv](../donnees_reference/noms_relus.csv).
 
 ## Les retards mesurés
 
@@ -66,7 +66,7 @@ Parmi ces 344 retards, 220 dépassent 12 mois, et 16 viennent peut-être d'un ch
 
 ## Les limites
 
-- Les rapprochements de noms n'ont pas été relus par une personne. Une erreur créerait un faux retard ou en cacherait un vrai, surtout avant 2020.
+- Les rapprochements de noms n'ont pas eu de relecture humaine. Une erreur créerait un faux retard ou en cacherait un vrai, surtout avant 2020.
 
 - La catégorie n'est pas publiée avant 2019, sauf pour une partie de 2017. Elle est déduite quand le même projet apparaît plus tard ; 521 fiches restent « inconnue ».
 - 175 fiches ont une date de fin déjà passée au moment du relevé : elles ne sont pas éligibles au radar (règle R12).

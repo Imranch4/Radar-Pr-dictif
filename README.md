@@ -80,7 +80,7 @@ flowchart LR
 - **Un recul de date n'est pas un échec**, et une note rouge non plus : c'est une alerte. Un projet qui disparaît du rapport n'est pas forcément terminé.
 - **Le radar ne donne jamais une certitude**, mais une fourchette et le nombre de projets comparés.
 - **L'IA qui lit les commentaires n'influence pas le radar.** Elle cite toujours la phrase exacte, mais seulement 73 % de ses signaux faibles ont été jugés justes. Après la lecture des 2 080 commentaires, le radar a été comparé avec et sans ces signaux : le gain est trop fragile pour les garder ([détail](docs/09_radar.md)).
-- **Des vérifications ont été faites par un assistant IA, pas par une personne :** 80 commentaires et 86 couples de noms de projets proches. C'est indiqué dans les documents.
+- **Deux contrôles n'ont pas eu de relecture humaine :** 80 commentaires et 86 couples de noms de projets proches ont été vérifiés par un modèle d'IA.
 - **Le rapport 2021 couvre 18 mois** au lieu de 12. Il est exclu des calculs du radar.
 
 ## Relancer le projet

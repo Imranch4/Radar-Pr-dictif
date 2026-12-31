@@ -19,14 +19,14 @@ Chaque tâche est une **issue** GitHub : une fiche avec un titre, une descriptio
 
 Les numéros commencent à 5 : GitHub numérote ensemble les issues et les pull requests, et les quatre premières étapes ont pris les numéros 1 à 4.
 
-## Les tâches qui demandent une personne
+## Les tâches en dehors du code
 
 | Tâche | Pourquoi |
 |---|---|
-| #11 Créer le compte Databricks | Un compte est personnel |
+| #11 Créer le compte Databricks | Le compte se crée sur le site de Databricks |
 | #15 Relire les noms rapprochés | Une ressemblance ne prouve pas que deux projets sont le même |
-| #25 Relire 80 commentaires | L'IA ne doit pas se noter elle-même. Finalement fait par une autre IA, et annoncé comme tel |
-| #39 Rendre le dépôt public | La décision engage son auteur |
+| #25 Relire 80 commentaires | L'IA ne doit pas se noter elle-même : un deuxième modèle a relu |
+| #39 Rendre le dépôt public | Tout l'historique devient visible |
 
 ## Les habitudes de travail
 

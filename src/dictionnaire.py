@@ -22,17 +22,17 @@ DICTIONNAIRE = {
     }),
     "dim_ministere": ("Une ligne par ministère publié", {
         "ministere": ("Sigle, clé", "texte", "Fichiers officiels"),
-        "nom_complet": ("Nom anglais du ministère", "texte", "Ajouté à la main"),
+        "nom_complet": ("Nom anglais du ministère", "texte", "Ajouté pour le projet"),
     }),
     "dim_categorie": ("Une ligne par catégorie de projet", {
         "categorie": ("Catégorie traduite, clé", "4 catégories, ou inconnue", "Fichiers officiels, règle R15"),
-        "ordre": ("Ordre d'affichage", "nombre", "Ajouté à la main"),
+        "ordre": ("Ordre d'affichage", "nombre", "Ajouté pour le projet"),
     }),
     "dim_note": ("Une ligne par note de confiance", {
         "note": ("Note, clé", "rouge, ambre/rouge, ambre, ambre/vert, vert, sans note", "Règle R17"),
-        "ordre": ("De la plus mauvaise à la meilleure", "1 à 5 ; 6 = sans note", "Ajouté à la main"),
+        "ordre": ("De la plus mauvaise à la meilleure", "1 à 5 ; 6 = sans note", "Ajouté pour le projet"),
         "definition": ("Sens officiel, résumé en français", "texte", "Annexe A du rapport 2024-25"),
-        "couleur": ("Couleur pour les graphiques", "code hexadécimal", "Ajouté à la main"),
+        "couleur": ("Couleur pour les graphiques", "code hexadécimal", "Ajouté pour le projet"),
     }),
     "fait_promesse": ("Un projet dans une édition : ce qui était promis cette année-là", {
         "projet_id": ("Projet", "clé vers dim_projet", "Règle R10"),
@@ -72,9 +72,9 @@ DICTIONNAIRE = {
 DICTIONNAIRE_SIGNAUX = {
     "dim_signal": ("Une ligne par type de signal", {
         "signal": ("Type de signal, clé", "6 types", "Liste écrite avant les résultats"),
-        "libelle": ("Nom affiché", "texte", "Ajouté à la main"),
-        "faible": ("Faux pour un retard déjà annoncé, qui n'est plus un signal faible", "vrai ou faux", "Ajouté à la main"),
-        "ordre": ("Ordre d'affichage", "nombre", "Ajouté à la main"),
+        "libelle": ("Nom affiché", "texte", "Ajouté pour le projet"),
+        "faible": ("Faux pour un retard déjà annoncé, qui n'est plus un signal faible", "vrai ou faux", "Ajouté pour le projet"),
+        "ordre": ("Ordre d'affichage", "nombre", "Ajouté pour le projet"),
     }),
     "fait_lecture": ("Un commentaire lu par l'IA : un projet dans une édition", {
         "projet_id": ("Projet", "clé vers dim_projet", "Règle R10"),

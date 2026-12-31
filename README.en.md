@@ -82,7 +82,7 @@ flowchart LR
 - **A later date is not a failure**, and neither is a red rating: it is a warning. A project that leaves the report is not necessarily finished.
 - **The radar never gives a certainty**, only a range and the number of projects compared.
 - **The AI that reads the commentaries does not influence the radar.** It always quotes the exact sentence, but only 73% of its weak signals were judged correct. Once all 2,080 commentaries had been read, the radar was compared with and without these signals: the gain is too fragile to keep them ([details, in French](docs/09_radar.md)).
-- **Some checks were done by an AI assistant, not by a person:** 80 commentaries and 86 pairs of similar project names. The documentation says so.
+- **Two checks had no human review:** 80 commentaries and 86 pairs of similar project names were checked by an AI model.
 - **The 2021 report covers 18 months** instead of 12. It is excluded from the radar's calculations.
 
 ## Run it
