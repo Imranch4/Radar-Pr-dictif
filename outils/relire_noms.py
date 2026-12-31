@@ -68,7 +68,7 @@ def main() -> None:
             if d["r"] not in ("oui", "non", "doute"):
                 return self.send_error(400)
             c = couples[d["k"]]
-            reponses[cle(c)] = {**{k: c[k] for k in COLONNES[:4]}, "meme_projet": d["r"], "raison": "", "decide_par": "une personne",
+            reponses[cle(c)] = {**{k: c[k] for k in COLONNES[:4]}, "meme_projet": d["r"], "raison": "", "decide_par": "relecture humaine",
                                 "decide_le": datetime.now().isoformat(timespec="seconds")}
             with SORTIE.open("w", encoding="utf-8", newline="") as f:
                 e = csv.DictWriter(f, COLONNES)

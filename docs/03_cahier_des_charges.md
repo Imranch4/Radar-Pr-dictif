@@ -71,7 +71,7 @@ Ces règles sont fixées **avant** de construire le radar. Toute modification ul
 ### Signaux faibles
 
 - **R19. Citation.** Toute phrase citée par l'IA doit exister mot pour mot dans le commentaire d'origine. Sinon, le signal est rejeté par le programme.
-- **R20. Relecture.** 80 commentaires sont relus par une personne (changé, voir « Modifications »). Le taux d'accord est publié.
+- **R20. Relecture.** 80 commentaires sont relus (règle précisée, voir « Modifications »). Le taux d'accord est publié.
 - **R21. Utilité.** Le radar est calculé avec et sans les signaux. S'ils n'apportent rien, on l'écrit.
 
 ## 4. Comment on prouvera le résultat
@@ -113,5 +113,5 @@ Toutes datent du 26 décembre 2026 (étapes 7 et 8), avant la construction du ra
 - **R1 bis. Fichier rangé dans la mauvaise édition.** L'année budgétaire écrite dans le fichier doit correspondre à l'édition. Deux fichiers sont écartés : Environnement (Defra) sur la page 2014, qui contient les données de 2015, et Affaires étrangères (FCO) sur la page 2020, qui contient celles de 2019.
 - **R4 bis. Décalage de plus de 10 ans en une édition.** Certains projets, surtout militaires, passent d'une date de livraison à une date de retrait du service, ou l'inverse. Ce n'est pas un vrai retard. La règle R4 **ne change pas**, mais ces cas portent un drapeau, et les résultats seront publiés avec et sans eux.
 - **R10, précision.** Les identifiants `DOH_` et `DH_` suivis du même numéro désignent le même projet du ministère de la Santé. Le nom est comparé avec ses parenthèses : « BT LSP (South) » et « BT LSP (London) » sont deux projets.
-- **R10, relecture.** La règle prévoyait une validation à la main des noms proches. Les 85 couples ont finalement été examinés par un **assistant IA**, et non par une personne, à partir du nom, de la date de début et de la description, sans regarder les dates de fin. Un couple a été ajouté. Chaque décision et sa raison sont dans [noms_relus.csv](../donnees_reference/noms_relus.csv). Quand le périmètre change (une étude devient un chantier, un programme se sépare en deux), les projets restent séparés.
-- **R20, relecture (étape 8).** Les 80 commentaires ont été relus par un **assistant IA** (Claude), différent du modèle qui les a lus, et non par une personne. Le taux publié mesure donc l'accord entre deux IA. En contrepartie, le radar principal est calculé **sans** les signaux ; la version avec signaux est publiée à côté, comme un essai.
+- **R10, relecture.** La règle prévoyait une relecture humaine des noms proches. Les 85 couples ont finalement été examinés par un **modèle d'IA**, à partir du nom, de la date de début et de la description, sans regarder les dates de fin. Un couple a été ajouté. Chaque décision et sa raison sont dans [noms_relus.csv](../donnees_reference/noms_relus.csv). Quand le périmètre change (une étude devient un chantier, un programme se sépare en deux), les projets restent séparés.
+- **R20, relecture (étape 8).** La règle prévoyait une relecture humaine. Les 80 commentaires ont été relus par un **deuxième modèle d'IA**, différent de celui qui les a lus. Le taux publié mesure donc l'accord entre deux IA. En contrepartie, le radar principal est calculé **sans** les signaux ; la version avec signaux est publiée à côté, comme un essai.

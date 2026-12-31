@@ -90,4 +90,4 @@ Les commentaires sont déjà publics : les envoyer en ligne ne révèle rien. Le
 
 Sources : [limites de Groq](https://console.groq.com/docs/rate-limits), [données chez Groq](https://console.groq.com/docs/your-data), [tarifs de Gemini](https://ai.google.dev/gemini-api/docs/pricing).
 
-**Choix (26 décembre 2026) : Groq avec `gpt-oss-120b`**, et Ollama en secours. Raisons : un modèle bien plus gros, un PC qui reste utilisable, et des textes déjà publics. La qualité n'est pas supposée : elle sera mesurée sur 80 commentaires relus (par une IA différente, voir docs/08_signaux.md).
+**Choix (26 décembre 2026) : Groq avec `gpt-oss-120b`**, et Ollama en secours. Raisons : un modèle bien plus gros, un PC qui reste utilisable, et des textes déjà publics. La qualité n'est pas supposée : elle sera mesurée sur 80 commentaires relus (par un modèle différent, voir docs/08_signaux.md).

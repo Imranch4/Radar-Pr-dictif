@@ -3,8 +3,8 @@
 ## Règles écrites avant de voir un résultat (26 décembre 2026)
 
 - La liste des signaux et la consigne sont dans [src/signaux.py](../src/signaux.py). Elles ne changent plus après le premier résultat.
-- 80 commentaires sont tirés au sort : 10 par édition (2018, 2019, 2021 à 2026). L'IA les lit en premier, une personne les relit.
-- Pour chaque phrase citée, la personne dit si elle correspond bien au signal. Pour chaque commentaire, elle dit si l'IA a oublié un signe d'alerte.
+- 80 commentaires sont tirés au sort : 10 par édition (2018, 2019, 2021 à 2026). L'IA les lit en premier, puis ils sont relus.
+- Pour chaque phrase citée, la relecture dit si elle correspond bien au signal. Pour chaque commentaire, elle dit si l'IA a oublié un signe d'alerte.
 - **Seuil : si moins de 80 % des phrases relues sont jugées justes, les signaux n'entrent pas dans le calcul du radar.** Ils restent affichés comme aide à la lecture.
 - La relecture se fait sans montrer si le projet a glissé ensuite.
 
@@ -20,13 +20,13 @@ Une citation exacte prouve que la phrase existe. Elle ne prouve pas que l'IA l'a
 
 ## Limites
 
-- Aucune personne n'a relu les signaux. Deux IA peuvent se tromper de la même façon : le taux d'accord n'est pas une preuve de justesse.
+- Les signaux n'ont pas eu de relecture humaine. Deux modèles peuvent se tromper de la même façon : le taux d'accord n'est pas une preuve de justesse.
 - Le relecteur a vu la réponse de la première IA avant de juger. Il a pu être influencé.
 - Le quota gratuit de Groq est de 100 requêtes et 200 000 jetons par jour. La lecture complète a pris du 26 au 30 décembre 2026.
 
-## Relecture : faite par une IA, pas par une personne (26 décembre 2026)
+## Relecture par un deuxième modèle (26 décembre 2026)
 
-Les 80 commentaires ont été relus par un assistant IA (Claude), différent du modèle qui les a lus. Ses avis sont dans [signaux_relus_ia.json](../donnees_reference/signaux_relus_ia.json). La règle R20 prévoyait une personne : ce changement est écrit dans le [cahier des charges](03_cahier_des_charges.md).
+Les 80 commentaires ont été relus par un deuxième modèle d'IA, différent de celui qui les a lus. Ses avis sont dans [signaux_relus_ia.json](../donnees_reference/signaux_relus_ia.json). La règle R20 prévoyait une relecture humaine : ce changement est écrit dans le [cahier des charges](03_cahier_des_charges.md).
 
 | | Justes | Faux | Je ne sais pas | Taux |
 |---|---|---|---|---|

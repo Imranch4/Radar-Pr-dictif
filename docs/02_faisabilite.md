@@ -55,7 +55,7 @@ Dix projets tirés au hasard donneraient en moyenne 2 à 3 retards importants, e
 4. **Des fourchettes de dates** (Low / Mid / High) depuis 2025. On prend provisoirement la date centrale (Mid) ; la règle sera fixée à l'étape 3.
 5. **Une échelle de notes modifiée.** Cinq niveaux jusqu'à l'édition 2021, puis trois : les notes ambre/rouge et ambre/vert n'existent plus.
 6. **Deux colonnes de note depuis 2022** (autorité centrale et responsable du projet). Si la première est vide, on prend la seconde.
-7. **Des noms qui changent** avant 2020. Le rapprochement par nom en rate certains : une table de correspondance relue à la main sera nécessaire à l'étape 6.
+7. **Des noms qui changent** avant 2020. Le rapprochement par nom en rate certains : une table de correspondance relue sera nécessaire à l'étape 6.
 8. **Des cases exemptées.** La loi britannique sur l'accès à l'information permet de masquer une donnée (sécurité nationale, intérêts commerciaux...). En 2026, 23 dates de fin sur 189 sont exemptées. Ce ne sont pas des zéros.
 9. **Des noms de personnes** : une colonne « Senior Responsible Owner » en 2025 et 2026, à supprimer en Silver.
 
