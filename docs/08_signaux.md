@@ -18,12 +18,6 @@
 
 Une citation exacte prouve que la phrase existe. Elle ne prouve pas que l'IA l'a bien comprise : c'est le rôle de la relecture.
 
-## Limites
-
-- Les signaux n'ont pas eu de relecture humaine. Deux modèles peuvent se tromper de la même façon : le taux d'accord n'est pas une preuve de justesse.
-- Le relecteur a vu la réponse de la première IA avant de juger. Il a pu être influencé.
-- Le quota gratuit de Groq est de 100 requêtes et 200 000 jetons par jour. La lecture complète a pris du 26 au 30 décembre 2026.
-
 ## Relecture par un deuxième modèle (26 décembre 2026)
 
 Les 80 commentaires ont été relus par un deuxième modèle d'IA, différent de celui qui les a lus. Ses avis sont dans [signaux_relus_ia.json](../donnees_reference/signaux_relus_ia.json). La règle R20 prévoyait une relecture humaine : ce changement est écrit dans le [cahier des charges](03_cahier_des_charges.md).

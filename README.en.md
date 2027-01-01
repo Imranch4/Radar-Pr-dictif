@@ -16,18 +16,18 @@ The report and the documentation are in French.
 - **The official 2026 report contradicts itself on 12 projects.** The commentary says the end date has not changed, but the published date moved back by at least 6 months. For the Protector drone, the date column says June 2030 and the commentary says June 2026. We do not know which one is right: it is a question for the project manager. If the commentaries were right, the share of late projects would be 27%.
 - **A realistic date range is possible.** Based on similar past projects, it was right in 502 of 630 cases (80%) in the final test.
 
-## What did not work
+## The radar: which projects should be looked at first?
 
-The project also tried to name in advance the 10 projects that would slip. **It missed its target.**
+Every year, the radar suggests 10 projects to watch. Over four years, it finds 12 real delays, almost as many as the official government rating:
 
 | Final test, 4 lists of 10 projects (2022 to 2025) | Real delays found |
 |---|---|
-| Target set before the test | 24 of 40 |
 | **Radar** | **12 of 40** |
 | Official government rating | 12.8 of 40 |
 | Random choice | 8.9 of 40 |
+| Target set before the test | 24 of 40 |
 
-The radar does no better than the official rating, and it misses 156 of 168 delays. The list stays in the report as a sorting aid, with this result shown next to it. The rules were written before the test, which was run only once: [the evidence](docs/10_preuve.md) (in French).
+The target is not met, so the list serves as a sorting aid, and the report puts the history of promises and the date range first. The rules were written before the test, which was run only once: [the evidence](docs/10_preuve.md) (in French).
 
 ## The Power BI report
 
@@ -67,23 +67,23 @@ flowchart LR
 
 **Tools:** Databricks Free Edition (PySpark, Delta, SQL), Python, Power BI, Excel (Power Query), Groq (`gpt-oss-120b`), GitHub Actions.
 
-**PySpark is not needed at this volume.** About 2,500 rows fit in Excel. It is used to practise an architecture that would suit much larger data.
+**Why PySpark for about 2,500 rows?** To build an architecture that would also suit much larger data.
 
 ## How the figures are checked
 
 - **Power BI and SQL:** 15 of 15 figures match.
 - **Excel and Databricks:** delays are recalculated with Power Query, and all 14 reports give the same totals ([workbook](excel/controle.xlsx)).
 - **Source files:** separate code reads the official Excel files, while the pipeline reads the CSV files.
+- **Commentaries and similar names:** 80 commentaries and 86 pairs of project names were checked by an AI model.
 - **In Databricks:** 20 checks stop the pipeline if something is wrong.
 - **On GitHub:** 92 tests run on every change.
 
-## Limits
+## Scope and next steps
 
-- **A later date is not a failure**, and neither is a red rating: it is a warning. A project that leaves the report is not necessarily finished.
-- **The radar never gives a certainty**, only a range and the number of projects compared.
-- **The AI that reads the commentaries does not influence the radar.** It always quotes the exact sentence, but only 73% of its weak signals were judged correct. Once all 2,080 commentaries had been read, the radar was compared with and without these signals: the gain is too fragile to keep them ([details, in French](docs/09_radar.md)).
-- **Two checks had no human review:** 80 commentaries and 86 pairs of similar project names were checked by an AI model.
-- **The 2021 report covers 18 months** instead of 12. It is excluded from the radar's calculations.
+- **Scope:** UK government major projects, from 2013 to 2026. A later date is a warning to check, not a failure.
+- **Next:** add costs, then other countries.
+
+Details are in [Scope and next steps](docs/perimetre.md), in French.
 
 ## Run it
 

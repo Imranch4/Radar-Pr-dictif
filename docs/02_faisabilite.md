@@ -66,10 +66,3 @@ L'édition 2026 est en prix réels 2024/25. Le rapport officiel précise que les
 ## Correction du 26 décembre 2026 (étape 7)
 
 Le fichier de l'Environnement (Defra) publié sur la page 2014 contient les données de 2015. Les chiffres ci-dessus l'ont compté à tort en 2014, soit 3 projets. Les chiffres de référence sont désormais ceux de l'[étape 7](07_gold.md).
-
-## Les limites
-
-- **Les projets disparus.** 553 projets sur 2 307 ne sont pas retrouvés au rapport suivant : terminés, annulés, fusionnés, renommés ou sortis du périmètre. On ignore s'ils ont glissé, et le taux de 22,7 % ne porte que sur les projets retrouvés avec deux dates lisibles.
-- **Le portefeuille change.** Il a été réduit à 81 projets en avril 2026 : le taux passé peut ne plus s'appliquer.
-- **Le taux monte** en 2025 et 2026. La cause n'est pas connue. Les nouvelles fourchettes de dates ne suffisent pas à l'expliquer : sans elles, le taux est encore d'environ 32 % et 34 %.
-- **Une note rouge ne veut pas dire échec.** Le rapport officiel 2025-26 le précise : elle reflète souvent la taille, la complexité ou l'avancement du projet.

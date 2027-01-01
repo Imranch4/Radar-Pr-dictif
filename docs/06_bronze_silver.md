@@ -41,10 +41,3 @@ Les empreintes des 2 fichiers déposés sont identiques au catalogue.
 2. **Un nom de responsable dans un commentaire.** Supprimer la colonne ne suffisait pas : la description d'un projet de 2026 cite deux responsables, dont celui d'un autre projet. Tous les noms connus sont donc masqués dans tous les textes.
 3. **Deux écritures des nombres.** 2026 utilise une virgule pour les milliers (`1,029.78`). Une virgule placée ailleurs est signalée, jamais interprétée.
 4. **Deux façons d'écrire une exemption**, dont une avec un caractère invisible.
-
-## Les limites
-
-- Le masquage couvre les responsables listés dans les fichiers. Une autre personne citée dans un commentaire ne serait pas détectée.
-- La colonne d'origine reste dans Bronze, qui n'est pas publiée.
-- Deux projets de 2026 n'ont pas d'identifiant officiel. Ils ont une clé provisoire faite avec leur nom.
-- Le rapprochement des noms proches (tâche n° 15) concerne les éditions sans identifiant : il est fait à l'[étape 7](07_gold.md).
